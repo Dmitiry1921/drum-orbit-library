@@ -1,0 +1,6 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "example.synthetic.no-playlists",
+  "name": "Synthetic library without playlists",
+  "songs": []
+}

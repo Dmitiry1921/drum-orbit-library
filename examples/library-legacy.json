@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "example.synthetic.public",
+  "name": "Synthetic example — do not publish as the official library",
+  "description": "Only a format example. No downloadable song or rights claim.",
+  "catalogRevision": 1,
+  "songs": [
+    {
+      "songId": "synthetic-click",
+      "revision": 1,
+      "title": "Synthetic click",
+      "artist": "Example generator",
+      "url": "https://files.example.org/synthetic-click/r1.drum",
+      "sizeBytes": 123456,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "packageVersion": 1,
+      "changes": "Synthetic first revision; no real file is published.",
+      "attribution": "Synthetic test data only.",
+      "license": "Placeholder, not a licence for any real music."
+    },
+    {
+      "songId": "synthetic-rest",
+      "revision": 2,
+      "title": "Synthetic rest",
+      "artist": "Example generator",
+      "url": "https://other.example.org/synthetic-rest/r2.drum",
+      "sizeBytes": 654321,
+      "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+      "packageVersion": 2,
+      "minAppVersion": "1.0",
+      "changes": "Synthetic revision example, on another storage host.",
+      "attribution": "Synthetic test data only.",
+      "license": "Placeholder, not a licence for any real music."
+    }
+  ],
+  "playlists": [
+    {
+      "playlistId": "start",
+      "name": "Synthetic starter",
+      "songIds": [
+        "synthetic-click",
+        "synthetic-rest"
+      ]
+    },
+    {
+      "playlistId": "empty",
+      "name": "Empty example",
+      "songIds": []
+    }
+  ]
+}

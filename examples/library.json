@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "example.synthetic.public",
+  "name": "Synthetic example — do not publish as the official library",
+  "description": "Only a format example. No downloadable song or rights claim.",
+  "catalogRevision": 1,
+  "songs": [
+    {
+      "songId": "synthetic-click",
+      "revision": 1,
+      "title": "Synthetic click",
+      "artist": "Example generator",
+      "url": "https://files.example.org/synthetic-click/r1.drum",
+      "sizeBytes": 123456,
+      "sha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+      "packageVersion": 1,
+      "changes": "Synthetic first revision; no real file is published.",
+      "attribution": "Synthetic test data only.",
+      "license": "Placeholder, not a licence for any real music.",
+      "cover": {
+        "sizeBytes": 12760,
+        "sha256": "0f7721f1b64f91abcadc37537a44c59ed5a1be3dc891c8cb15dda4bab7baae74",
+        "mimeType": "image/jpeg",
+        "width": 480,
+        "height": 270,
+        "url": "https://images.example.org/covers/0f7721f1b64f91abcadc37537a44c59ed5a1be3dc891c8cb15dda4bab7baae74.jpg",
+        "frameSeconds": 0
+      },
+      "durationSeconds": 120
+    },
+    {
+      "songId": "synthetic-rest",
+      "revision": 2,
+      "title": "Synthetic rest",
+      "artist": "Example generator",
+      "url": "https://other.example.org/synthetic-rest/r2.drum",
+      "sizeBytes": 654321,
+      "sha256": "abcdef0123456789abcdef0123456789abcdef0123456789abcdef0123456789",
+      "packageVersion": 2,
+      "minAppVersion": "1.0",
+      "changes": "Synthetic revision example, on another storage host.",
+      "attribution": "Synthetic test data only.",
+      "license": "Placeholder, not a licence for any real music.",
+      "cover": {
+        "sizeBytes": 1055,
+        "sha256": "076d3d225ed8d51db8a4f6a475fdd831045bf54f105f61a74eed0d760106e66b",
+        "mimeType": "image/png",
+        "width": 480,
+        "height": 270,
+        "url": "https://images.example.org/covers/076d3d225ed8d51db8a4f6a475fdd831045bf54f105f61a74eed0d760106e66b.png",
+        "frameSeconds": 0
+      },
+      "durationSeconds": 120
+    }
+  ],
+  "playlists": [
+    {
+      "playlistId": "start",
+      "name": "Synthetic starter",
+      "songIds": [
+        "synthetic-click",
+        "synthetic-rest"
+      ]
+    },
+    {
+      "playlistId": "empty",
+      "name": "Empty example",
+      "songIds": []
+    }
+  ]
+}

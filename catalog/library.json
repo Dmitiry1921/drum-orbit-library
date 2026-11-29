@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "libraryId": "app.drumorbit.public",
+  "name": "Drum Orbit",
+  "description": "Songs published with the artists' permission. Публичная библиотека Drum Orbit: песни, опубликованные с разрешения исполнителей.",
+  "catalogRevision": 1,
+  "songs": [],
+  "playlists": []
+}

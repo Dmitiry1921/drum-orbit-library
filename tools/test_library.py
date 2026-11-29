@@ -1,0 +1,360 @@
+import base64
+import copy
+import hashlib
+import json
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import library
+
+
+HERE = Path(__file__).resolve().parents[1]
+
+
+class CatalogueTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = library.read_json(HERE/"examples/library.json", library.MAX_MANIFEST)
+
+    def test_examples(self):
+        for path in (HERE/"examples").glob("*.json"):
+            library.validate(library.read_json(path, library.MAX_MANIFEST))
+        self.manifest["futureField"] = {"ignored": True}
+        library.validate(self.manifest)
+
+    def test_github_template_at_standard_path(self):
+        manifest = library.read_json(HERE/"catalog/library.json", library.MAX_MANIFEST)
+        self.assertEqual(library.validate(manifest), {})
+        self.assertEqual(manifest["catalogRevision"], 1)
+        self.assertEqual(manifest["songs"], [])
+        self.assertEqual(manifest["playlists"], [])
+
+    def test_cover_quality_gate_and_legacy(self):
+        library.validate(self.manifest, require_covers=True)
+        legacy = library.read_json(HERE/"examples/library-legacy.json", library.MAX_MANIFEST)
+        library.validate(legacy)
+        with self.assertRaisesRegex(ValueError, "requires a cover"):
+            library.validate(legacy, require_covers=True)
+        del self.manifest["songs"][0]["durationSeconds"]
+        with self.assertRaisesRegex(ValueError, "durationSeconds"):
+            library.validate(self.manifest, require_covers=True)
+
+    def test_invalid_cover_metadata(self):
+        cover = self.manifest["songs"][0]["cover"]
+        invalid = (dict(sizeBytes=library.MAX_COVER+1), dict(width=2049), dict(height=0),
+                   dict(mimeType="image/svg+xml"), dict(sha256="A"*64), dict(frameSeconds=-1),
+                   dict(frameSeconds=float("nan")), dict(frameSeconds=7201), dict(frameSeconds=True),
+                   dict(url="data:image/jpeg;base64,abc"), dict(url="https://user:secret@example.org/x"))
+        for change in invalid:
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                library.validate_cover(dict(cover, **change))
+        for field in ("url", "sizeBytes", "sha256", "width", "height", "mimeType"):
+            with self.subTest(missing=field), self.assertRaises(ValueError):
+                library.validate_cover({k: v for k, v in cover.items() if k != field})
+
+    def test_video_height_is_optional_and_distinct_from_cover_height(self):
+        song = self.manifest["songs"][0]
+        song["videoHeight"] = 1080
+        library.validate(self.manifest)
+        self.assertEqual(song["cover"]["height"], 270)
+        for value in (0, 16385, True, 1080.5):
+            song["videoHeight"] = value
+            with self.subTest(value=value), self.assertRaisesRegex(ValueError, "videoHeight"):
+                library.validate(self.manifest)
+
+    def test_cover_update_requires_immutable_address(self):
+        previous = copy.deepcopy(self.manifest)
+        self.manifest["catalogRevision"] += 1
+        self.manifest["songs"][0]["cover"]["sha256"] = "e"*64
+        with self.assertRaisesRegex(ValueError, "Changed cover"):
+            library.validate(self.manifest, previous)
+        self.manifest["songs"][0]["cover"]["url"] = "https://images.example.org/e.jpg"
+        library.validate(self.manifest, previous)
+
+    def test_same_cover_hash_keeps_size_mime_and_dimensions(self):
+        previous = copy.deepcopy(self.manifest)
+        self.manifest["catalogRevision"] += 1
+        self.manifest["songs"][0]["cover"]["width"] -= 1
+        with self.assertRaisesRegex(ValueError, "Metadata of an existing cover"):
+            library.validate(self.manifest, previous)
+
+    def test_legacy_cli_warns_without_rejecting(self):
+        result = subprocess.run(["python3", str(HERE/"tools/library.py"), "check",
+                                 str(HERE/"examples/library-legacy.json")], capture_output=True, text=True, check=True)
+        self.assertIn("no cover", result.stderr)
+        self.assertIn("OK:", result.stdout)
+
+    def test_duration_bound_matches_schema(self):
+        song = self.manifest["songs"][0]
+        song["durationSeconds"] = 7200
+        library.validate(self.manifest)
+        song["durationSeconds"] = 7201
+        with self.assertRaisesRegex(ValueError, "durationSeconds"):
+            library.validate(self.manifest)
+
+    def test_minimum_app_version_length_matches_schema(self):
+        song = self.manifest["songs"][0]
+        song["minAppVersion"] = "1."+"0"*38
+        library.validate(self.manifest)
+        song["minAppVersion"] += "0"
+        with self.assertRaisesRegex(ValueError, "minAppVersion"):
+            library.validate(self.manifest)
+
+    def test_empty_fragment_marker_rejected_in_song_and_cover_urls(self):
+        library.https("https://example.org/a%23b.jpg")
+        for cover_url in (False, True):
+            manifest = copy.deepcopy(self.manifest)
+            target = manifest["songs"][0]["cover"] if cover_url else manifest["songs"][0]
+            target["url"] += "#"
+            with self.subTest(cover_url=cover_url), self.assertRaisesRegex(ValueError, "HTTPS URL"):
+                library.validate(manifest)
+
+    def test_feedback_repository_components_match_schema(self):
+        self.manifest["feedback"] = dict(githubRepository="a"*100+"/"+"b"*100, issueNumber=1)
+        library.validate(self.manifest)
+        for repository in ("./repo", "../repo", "owner/.", "owner/..", "a"*101+"/repo",
+                           "owner/"+"b"*101, "owner/", "/repo", "owner/repo/extra"):
+            self.manifest["feedback"]["githubRepository"] = repository
+            with self.subTest(repository=repository), self.assertRaisesRegex(ValueError, "feedback repository"):
+                library.validate(self.manifest)
+
+    def test_invalid_catalogues(self):
+        mutations = [
+            lambda m: m.update(schemaVersion=2),
+            lambda m: m.update(schemaVersion=True),
+            lambda m: m.update(libraryId="é"*101),
+            lambda m: m["songs"].append(copy.deepcopy(m["songs"][0])),
+            lambda m: m["songs"][0].update(sha256="abc"),
+            lambda m: m["songs"][0].update(url="http://example.org/song.drum"),
+            lambda m: m["songs"][0].update(url="https://user:secret@example.org/song.drum"),
+            lambda m: m["songs"][0].update(url="https://example.org/song.drum#fragment"),
+            lambda m: m["songs"][0].update(sizeBytes=library.MAX_PACKAGE+1),
+            lambda m: m["songs"][0].update(revision=True),
+            lambda m: m["playlists"][0].update(songIds=["absent"]),
+            lambda m: m["playlists"][0].update(songIds=["synthetic-click", "synthetic-click"]),
+        ]
+        for mutation in mutations:
+            with self.subTest(mutation=mutation):
+                changed = copy.deepcopy(self.manifest)
+                mutation(changed)
+                with self.assertRaises(ValueError):
+                    library.validate(changed)
+
+    def test_revision_guards(self):
+        old = copy.deepcopy(self.manifest)
+        library.validate(self.manifest, old)
+        self.manifest["catalogRevision"] += 1
+        self.manifest["songs"][0]["sha256"] = "f"*64
+        with self.assertRaisesRegex(ValueError, "immutable"):
+            library.validate(self.manifest, old)
+        self.manifest["songs"][0]["revision"] += 1
+        with self.assertRaisesRegex(ValueError, "new immutable URL"):
+            library.validate(self.manifest, old)
+        self.manifest["songs"][0]["url"] = "https://files.example.org/synthetic/r2.drum"
+        library.validate(self.manifest, old)
+        with self.assertRaisesRegex(ValueError, "downgrade"):
+            rollback = copy.deepcopy(old)
+            rollback["catalogRevision"] = 3
+            library.validate(rollback, self.manifest)
+
+    def test_json_size_duplicates_and_broken_input(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"input.json"
+            for data in ('{"songs":[],"songs":[]}', '{', '{"a":NaN}'):
+                path.write_text(data)
+                with self.assertRaises(ValueError):
+                    library.read_json(path, 100)
+            path.write_text('"oversized"')
+            with self.assertRaises(ValueError):
+                library.read_json(path, 2)
+
+    def test_download_checks_size_hash_and_embedded_identity(self):
+        import io
+        song = self.manifest["songs"][0]
+        raw = b"synthetic-package"
+        song.update(sizeBytes=len(raw), sha256=hashlib.sha256(raw).hexdigest())
+        actual = {k: song[k] for k in ("songId", "revision", "sha256", "sizeBytes", "packageVersion")}
+        with patch("library.build_opener") as opener, patch("library.inspect_package", return_value=actual):
+            def response(data):
+                opener.return_value.open.return_value = io.BytesIO(data)
+            response(raw)
+            library.verify_download(song)
+            response(raw+b"extra")
+            with self.assertRaisesRegex(ValueError, "exceeds"):
+                library.verify_download(song)
+            response(raw[:-1])
+            with self.assertRaisesRegex(ValueError, "truncated"):
+                library.verify_download(song)
+            response(b"x"*len(raw))
+            with self.assertRaisesRegex(ValueError, "SHA"):
+                library.verify_download(song)
+            response(raw)
+            actual["revision"] += 1
+            with self.assertRaisesRegex(ValueError, "revision mismatch"):
+                library.verify_download(song)
+
+    def test_http_redirect_rejected(self):
+        with self.assertRaises(ValueError):
+            library.HTTPSRedirects().redirect_request(None, None, 302, "", {}, "http://example.org/file")
+
+
+class PackageTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.folder = tempfile.TemporaryDirectory()
+        cls.root = Path(cls.folder.name)
+        video = cls.root/"synthetic.mp4"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i",
+                        "color=c=black:s=32x32:r=10:d=1", "-f", "lavfi", "-i", "sine=frequency=440:duration=1",
+                        "-c:v", "mpeg4", "-c:a", "aac", "-shortest", str(video)], check=True)
+        track = bytes.fromhex("009924647889240000ff2f00")
+        midi = b"MThd"+struct.pack(">IHHH", 6, 0, 1, 120)+b"MTrk"+struct.pack(">I", len(track))+track
+        cls.package = dict(format="drum-song", version=1, songId="synthetic-click", revision=1,
+                           title="Synthetic click", artist="Test generator", midiChannel=10, videoOffsetSeconds=0,
+                           midiBase64=base64.b64encode(midi).decode(),
+                           video=dict(mime="video/mp4", base64=base64.b64encode(video.read_bytes()).decode()))
+
+    @classmethod
+    def tearDownClass(cls):
+        cls.folder.cleanup()
+
+    def test_full_package_read_only(self):
+        path = self.root/"synthetic.drum"
+        path.write_text(json.dumps(self.package))
+        before = path.read_bytes()
+        result = library.inspect_package(path)
+        self.assertEqual(result["sha256"], hashlib.sha256(before).hexdigest())
+        self.assertEqual(result["sizeBytes"], len(before))
+        self.assertEqual(result["songId"], "synthetic-click")
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_link_only_broken_midi_and_video(self):
+        for changes in ({"video": {"url": "https://example.org/video.mp4"}},
+                        {"midiBase64": base64.b64encode(b"MThd").decode()},
+                        {"video": {"mime": "video/mp4", "base64": "invalid"}},
+                        {"songId": None}):
+            with self.subTest(changes=changes):
+                path = self.root/"broken.drum"
+                path.write_text(json.dumps(dict(self.package, **changes)))
+                with self.assertRaises(ValueError):
+                    library.inspect_package(path)
+
+    def test_no_audio_rejected(self):
+        video = self.root/"mute.mp4"
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i",
+                        "color=c=black:s=32x32:r=10:d=1", "-c:v", "mpeg4", str(video)], check=True)
+        package = dict(self.package, video=dict(mime="video/mp4", base64=base64.b64encode(video.read_bytes()).decode()))
+        path = self.root/"mute.drum"
+        path.write_text(json.dumps(package))
+        with self.assertRaisesRegex(ValueError, "audio streams"):
+            library.inspect_package(path)
+
+    def test_raw_metadata_whitespace_limit(self):
+        path = self.root/"padded.drum"
+        path.write_text(" "*(8*1024*1024)+json.dumps(self.package))
+        with self.assertRaisesRegex(ValueError, "Metadata exceeds"):
+            library.inspect_package(path)
+
+    def test_optional_artist_and_entry_command(self):
+        path = self.root/"optional-artist.drum"
+        path.write_text(json.dumps(dict(self.package, artist=None)))
+        result = subprocess.run(["python3", str(HERE/"tools/library.py"), "entry", str(path),
+                                 "--url", "https://files.example.org/synthetic/r1.drum",
+                                 "--attribution", "Synthetic test", "--license", "Synthetic test only",
+                                 "--changes", "Synthetic first revision"],
+                                capture_output=True, text=True, check=True)
+        entry = json.loads(result.stdout)
+        self.assertEqual(entry["artist"], "")
+        library.validate(dict(schemaVersion=1, libraryId="synthetic.cli", name="CLI", songs=[entry]))
+
+    def test_track_title_preferred_without_changing_package(self):
+        for track_title in (None, "", "   ", "Synthetic click"):
+            with self.subTest(track_title=track_title):
+                path = self.root/"track-title.drum"
+                path.write_text(json.dumps(dict(self.package, title="Synthetic click — Test generator",
+                                                trackTitle=track_title)))
+                before = path.read_bytes()
+                entry = library.inspect_package(path)
+                expected = "Synthetic click" if track_title and track_title.strip() else "Synthetic click — Test generator"
+                self.assertEqual(entry["title"], expected)
+                self.assertEqual(entry["artist"], "Test generator")
+                self.assertEqual(entry["sha256"], hashlib.sha256(before).hexdigest())
+                self.assertEqual(path.read_bytes(), before)
+
+    def test_invalid_track_title_rejected(self):
+        for track_title in (17, "x"*201):
+            with self.subTest(track_title=track_title):
+                path = self.root/"invalid-title.drum"
+                path.write_text(json.dumps(dict(self.package, trackTitle=track_title)))
+                with self.assertRaisesRegex(ValueError, "trackTitle"):
+                    library.inspect_package(path)
+
+
+class CoverTests(unittest.TestCase):
+    def test_real_synthetic_jpeg_png_metadata_and_read_only(self):
+        manifest = library.read_json(HERE/"examples/library.json", library.MAX_MANIFEST)
+        for song, suffix in zip(manifest["songs"], ("jpg", "png")):
+            path = HERE/"examples/covers"/("synthetic."+suffix)
+            before = path.read_bytes()
+            actual = library.inspect_cover(path)
+            for field, value in actual.items():
+                self.assertEqual(value, song["cover"][field])
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_download_verifies_actual_mime_dimensions_and_hash(self):
+        import io
+        path = HERE/"examples/covers/synthetic.jpg"
+        raw = path.read_bytes()
+        cover = dict(library.inspect_cover(path), url="https://images.example.org/cover.jpg")
+        with patch("library.build_opener") as opener:
+            opener.return_value.open.return_value = io.BytesIO(raw)
+            library.verify_cover_download(cover)
+            for change in (dict(mimeType="image/png"), dict(width=1), dict(sha256="f"*64)):
+                opener.return_value.open.return_value = io.BytesIO(raw)
+                with self.subTest(change=change), self.assertRaises(ValueError):
+                    library.verify_cover_download(dict(cover, **change))
+
+    def test_rejects_non_image_oversized_and_corrupt_files(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"bad.jpg"
+            for raw in (b"<html>login</html>", b"\xff\xd8\xff"+b"x"*library.MAX_COVER, b"\xff\xd8\xff"):
+                path.write_bytes(raw)
+                with self.subTest(size=len(raw)), self.assertRaises((ValueError, subprocess.SubprocessError)):
+                    library.inspect_cover(path)
+
+    def test_dimension_limit_before_decode(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"large.jpg"
+            subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-f", "lavfi", "-i",
+                            "testsrc2=s=2050x16:r=1", "-frames:v", "1", str(path)], check=True)
+            with self.assertRaisesRegex(ValueError, "actual cover width"):
+                library.inspect_cover(path)
+
+    def test_cover_entry_cli(self):
+        result = subprocess.run(["python3", str(HERE/"tools/library.py"), "cover-entry",
+                                 str(HERE/"examples/covers/synthetic.png"), "--url",
+                                 "https://images.example.org/synthetic.png"],
+                                capture_output=True, text=True, check=True)
+        library.validate_cover(json.loads(result.stdout))
+
+    def test_cover_only_check_never_requests_package(self):
+        import io
+        path = HERE/"examples/covers/synthetic.jpg"
+        song = library.read_json(HERE/"examples/library.json", library.MAX_MANIFEST)["songs"][0]
+        with tempfile.TemporaryDirectory() as folder:
+            manifest = Path(folder)/"library.json"
+            manifest.write_text(json.dumps(dict(schemaVersion=1, libraryId="test.cover", name="Cover", songs=[song])))
+            with patch("sys.argv", ["library.py", "check", str(manifest), "--download-covers", "--require-covers"]), \
+                 patch("library.build_opener") as opener, patch("library.verify_download") as package:
+                opener.return_value.open.return_value = io.BytesIO(path.read_bytes())
+                with patch("sys.stdout", new=io.StringIO()):
+                    library.main()
+                opener.return_value.open.assert_called_once_with(song["cover"]["url"], timeout=30)
+                package.assert_not_called()
+
+
+if __name__ == "__main__":
+    unittest.main()

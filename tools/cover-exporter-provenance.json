@@ -1,0 +1,81 @@
+{
+  "date": "2026-11-29",
+  "origin": "Shared console exporter from the home-library preparation session; no song data, account URLs or private images included.",
+  "upstreamFiles": {
+    "build_cover_exporter.py": "7e0ac3e4fd539538acfc0489bc05f03410855e7797ce8994cbae950ecdcfa5fc",
+    "export_cover.swift": "9f4f80b62ae77b7dfac79c1d474b06f2b08f49cd50963a17915b149cc011d906",
+    "test_export_cover.py": "a622ba3cfa6722c4560607533f4e22bd6011e607249b6035a92da55d8b021bea"
+  },
+  "localChanges": [
+    "Unique temporary build output; preserve unrelated files and existing source record.",
+    "Bounded nonempty song identity and revision.",
+    "Return native title/artist/duration/videoHeight/difficulty for catalogue projection.",
+    "Regression checks for source provenance, file preservation and native metadata.",
+    "Library card cover via NativeMedia.copyLibraryPoster (the player poster is now full video resolution); longer side ≤480, so square videos give 480×480.",
+    "Builder keeps LocalSong when sources guard it with DRUM_AGENT_WORKER and compiles with that flag."
+  ],
+  "testedToolFiles": {
+    "library.py": "05a654a1f73e9f090f788451288ad946abe5b7efa7c1bcec9738e4560d3b045b",
+    "build_cover_exporter.py": "48ab4e2ec2dfe6e275bb555b7c7e7fd005c2d8b1376cd08029b7de3560c17fd2",
+    "export_cover.swift": "49af0247bb27d01fdd85725c5f34a7f1c6a3a55bb8e73c5f735f4a23a804001e",
+    "test_export_cover.py": "6b1ac8937e04de9b3ac43379a0fa2dd044ccaac3ed9bd05e5375c3284a060fc5"
+  },
+  "testedNativeSources": {
+    "Sources/Song.swift": "3b4b2d07d28568c9a02b066372dff795e0e57e4244e32f6c9facc5a1c334ffc0",
+    "Sources/EmbeddedVideo.swift": "6e59feb2f85cad2d62efc6c7601f5fe254f8ce8592be98b9f14a2ef78fe747a2",
+    "Sources/MIDIParser.swift": "3746042dd1177e65fc1ecf268e3a7a33113709850e7637e19525a2441bbd96f3",
+    "Sources/NativeMedia.swift": "62d7cf34b39b2e358e3ab58055f4ceeaba6ac40e3652816c0e52ef358f08616e"
+  },
+  "validation": {
+    "testsPassed": 32,
+    "nativeSmokeTests": 4,
+    "syntheticOnly": true,
+    "audibleOutput": false,
+    "limitations": [
+      "No public real-song publication, no GUI/device visual parity proof.",
+      "Native source snapshot is recorded; rebuild and retest after shared NativeMedia changes."
+    ],
+    "nativeCases": [
+      "fresh-cache JPEG bytes identical",
+      "initial black to visible frame fallback",
+      "pure black rejected",
+      "dark visible frame accepted",
+      "package bytes unchanged",
+      "wrong hash, invalid identity and existing output rejected"
+    ],
+    "fullSuiteNativeSources": {
+      "Sources/Song.swift": "f4113988e541d8a976a6af5c30c7f9e31de5a3960ee4a3f1a8970d9961a2ed15",
+      "Sources/EmbeddedVideo.swift": "6e59feb2f85cad2d62efc6c7601f5fe254f8ce8592be98b9f14a2ef78fe747a2",
+      "Sources/MIDIParser.swift": "0380d32ea8c82a737d479cfe985f588b5d1dc29c13de644cce402a303975f7cf",
+      "Sources/NativeMedia.swift": "5073ed5e481ba5d73af0ad9020cc9e1e90b8eaf5309acf4fa5a1d79c4fb60a7a",
+      "export_cover.swift": "085c7fa0edead02741590c84b3b4650a2f2ac5fd6db16be0c6faa763cbf49642"
+    },
+    "followup": {
+      "reason": "NativeMedia libraryPoster cache directory honors DRUM_ORBIT_AGENT_CACHE; frame selection and visible-content gate unchanged.",
+      "testsPassed": 6,
+      "nativeSmokeTests": 4,
+      "audibleOutput": false,
+      "realSongsReexported": false
+    },
+    "fullSuiteToolFiles": {
+      "library.py": "29d87f4c3c6842f5dffbf36d9fcf9543ba23480d6bad2cbd6e45cbc65b242950",
+      "build_cover_exporter.py": "1eeb559a0259d01b75741233d12444f5f3ce1d06ab71272dc0579880339cc08e",
+      "export_cover.swift": "085c7fa0edead02741590c84b3b4650a2f2ac5fd6db16be0c6faa763cbf49642",
+      "test_export_cover.py": "6b1ac8937e04de9b3ac43379a0fa2dd044ccaac3ed9bd05e5375c3284a060fc5"
+    },
+    "validatorFollowup": {
+      "testsPassed": 30,
+      "scope": "test_library.py",
+      "focus": [
+        "durationSeconds maximum 7200",
+        "minAppVersion maximum 40 characters",
+        "reject empty URL fragment marker",
+        "feedback repository component bounds and dot paths"
+      ],
+      "testFileSha256": "8de90994bfafc9098280134bd1c2ba3a47de08f49842487e72699de4b827a5ed",
+      "audibleOutput": false,
+      "nativeRebuild": false
+    }
+  },
+  "testedWith": "Drum Orbit sources of build 20261128.10 (branch grid-from-hits); DRUM_COVER_EXPORTER unittest: 36 tests OK"
+}

@@ -1,0 +1,383 @@
+#!/usr/bin/env python3
+"""Read-only public catalogue preparation; Python stdlib plus ffmpeg/ffprobe."""
+import argparse
+import base64
+import hashlib
+import json
+import math
+from pathlib import Path
+import re
+import struct
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.parse import urlsplit
+from urllib.request import HTTPRedirectHandler, build_opener
+
+MAX_PACKAGE = 350 * 1024 * 1024
+MAX_MANIFEST = 4 * 1024 * 1024
+MAX_COVER = 1024 * 1024
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        require(key not in result, f"Duplicate JSON key: {key}")
+        result[key] = value
+    return result
+
+
+def read_json(path, limit):
+    with Path(path).open("rb") as stream:
+        raw = stream.read(limit + 1)
+    require(len(raw) <= limit, f"File exceeds {limit} bytes")
+    def invalid_constant(value):
+        raise ValueError(f"Invalid JSON number: {value}")
+    return json.loads(raw, object_pairs_hook=unique_object, parse_constant=invalid_constant)
+
+
+def text(value, label, maximum=200, empty=False):
+    require(isinstance(value, str) and (empty or value.strip()) and len(value) <= maximum,
+            f"Invalid {label}")
+
+
+def identifier(value, label):
+    text(value, label)
+    require(len(value.encode("utf-8")) <= 200, f"{label} exceeds 200 UTF-8 bytes")
+
+
+def integer(value, label, low, high):
+    require(type(value) is int and low <= value <= high, f"Invalid {label}")
+
+
+def https(url):
+    text(url, "HTTPS URL", 4096)
+    parsed = urlsplit(url)
+    require(parsed.scheme == "https" and parsed.hostname and parsed.username is None
+            and parsed.password is None and "#" not in url
+            and not any(c.isspace() or ord(c) < 32 for c in url), "Invalid HTTPS URL")
+    _ = parsed.port
+    return url
+
+
+def validate_cover(cover):
+    require(isinstance(cover, dict), "Invalid cover object")
+    https(cover.get("url"))
+    integer(cover.get("sizeBytes"), "cover sizeBytes", 1, MAX_COVER)
+    integer(cover.get("width"), "cover width", 1, 2048)
+    integer(cover.get("height"), "cover height", 1, 2048)
+    require(isinstance(cover.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", cover["sha256"]),
+            "Invalid cover sha256")
+    require(cover.get("mimeType") in ("image/jpeg", "image/png"), "Invalid cover mimeType")
+    if "frameSeconds" in cover:
+        value = cover["frameSeconds"]
+        require(type(value) in (int, float) and math.isfinite(value) and 0 <= value <= 7200,
+                "Invalid cover frameSeconds")
+
+
+def validate(manifest, previous=None, require_covers=False):
+    require(isinstance(manifest, dict), "Manifest must be an object")
+    require(type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] == 1,
+            "Unsupported schemaVersion")
+    identifier(manifest.get("libraryId"), "libraryId")
+    text(manifest.get("name"), "name")
+    if "catalogRevision" in manifest:
+        integer(manifest["catalogRevision"], "catalogRevision", 1, 2**63-1)
+    for key in ("description",):
+        if key in manifest:
+            text(manifest[key], key, 4000, empty=True)
+    songs = manifest.get("songs")
+    require(isinstance(songs, list) and len(songs) <= 10000, "Invalid songs")
+    by_id = {}
+    for song in songs:
+        require(isinstance(song, dict), "Song must be an object")
+        identifier(song.get("songId"), "songId")
+        require(song["songId"] not in by_id, "Duplicate songId")
+        by_id[song["songId"]] = song
+        integer(song.get("revision"), "revision", 1, 1000000)
+        integer(song.get("sizeBytes"), "sizeBytes", 1, MAX_PACKAGE)
+        integer(song.get("packageVersion"), "packageVersion", 1, 2)
+        text(song.get("title"), "title")
+        text(song.get("artist"), "artist", empty=True)
+        https(song.get("url"))
+        require(isinstance(song.get("sha256"), str) and re.fullmatch(r"[0-9a-f]{64}", song["sha256"]),
+                "Invalid sha256")
+        for key in ("changes", "attribution", "license"):
+            if key in song:
+                text(song[key], key, 4000, empty=True)
+        if "minAppVersion" in song:
+            require(isinstance(song["minAppVersion"], str)
+                    and len(song["minAppVersion"]) <= 40
+                    and re.fullmatch(r"[0-9]+(?:\.[0-9]+)*", song["minAppVersion"]), "Invalid minAppVersion")
+        if "difficulty" in song:
+            integer(song["difficulty"], "difficulty", 1, 10)
+        if "videoHeight" in song:
+            integer(song["videoHeight"], "videoHeight", 1, 16384)
+        if "durationSeconds" in song:
+            value = song["durationSeconds"]
+            require(type(value) in (int, float) and math.isfinite(value) and 0 < value <= 7200,
+                    "Invalid durationSeconds")
+        if "cover" in song:
+            validate_cover(song["cover"])
+        if require_covers:
+            require("cover" in song, "Authored catalogue requires a cover for every song")
+            require("durationSeconds" in song, "Authored catalogue requires durationSeconds for every song")
+    playlists = manifest.get("playlists", [])
+    require(isinstance(playlists, list) and len(playlists) <= 1000, "Invalid playlists")
+    playlist_ids = set()
+    for playlist in playlists:
+        require(isinstance(playlist, dict), "Playlist must be an object")
+        identifier(playlist.get("playlistId"), "playlistId")
+        require(playlist["playlistId"] not in playlist_ids, "Duplicate playlistId")
+        playlist_ids.add(playlist["playlistId"])
+        text(playlist.get("name"), "playlist name")
+        if "description" in playlist:
+            text(playlist["description"], "playlist description", 4000, empty=True)
+        ids = playlist.get("songIds")
+        require(isinstance(ids, list), "Invalid playlist songIds")
+        require(all(isinstance(i, str) and i in by_id for i in ids), "Unknown playlist songId")
+        require(len(ids) == len(set(ids)), "Duplicate playlist song reference")
+    if "feedback" in manifest:
+        feedback = manifest["feedback"]
+        require(isinstance(feedback, dict), "Invalid feedback")
+        require(isinstance(feedback.get("githubRepository"), str) and re.fullmatch(
+            r"(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100}/(?!\.{1,2}$)[A-Za-z0-9_.-]{1,100}",
+            feedback["githubRepository"]), "Invalid feedback repository")
+        integer(feedback.get("issueNumber"), "feedback issueNumber", 1, 2**63-1)
+    if previous is not None:
+        validate(previous)
+        require(previous["libraryId"] == manifest["libraryId"], "libraryId cannot change")
+        if previous != manifest and "catalogRevision" in previous:
+            require(manifest.get("catalogRevision", 0) > previous["catalogRevision"],
+                    "Changed catalogue requires a higher catalogRevision")
+        for old in previous["songs"]:
+            new = by_id.get(old["songId"])
+            if new is None:
+                continue
+            require(new["revision"] >= old["revision"], "Revision downgrade")
+            if new["revision"] == old["revision"]:
+                require(all(new[k] == old[k] for k in ("sha256", "sizeBytes", "packageVersion")),
+                        "An existing revision is immutable")
+            if new["sha256"] != old["sha256"]:
+                require(new["url"] != old["url"], "Changed content requires a new immutable URL")
+            if "cover" in new and "cover" in old:
+                if new["cover"]["sha256"] != old["cover"]["sha256"]:
+                    require(new["cover"]["url"] != old["cover"]["url"], "Changed cover requires a new immutable URL")
+                else:
+                    require(all(new["cover"][k] == old["cover"][k] for k in ("sizeBytes", "width", "height", "mimeType")),
+                            "Metadata of an existing cover hash is immutable")
+    return by_id
+
+
+def check_midi(data):
+    require(len(data) >= 14 and data[:4] == b"MThd", "Invalid MIDI header")
+    size, kind, tracks, division = struct.unpack(">IHHH", data[4:14])
+    require(size == 6 and kind in (0, 1) and tracks > 0 and division > 0,
+            "Invalid MIDI header fields")
+    require(kind != 0 or tracks == 1, "Format 0 MIDI must have one track")
+    cursor = 14
+    for _ in range(tracks):
+        require(data[cursor:cursor+4] == b"MTrk" and cursor+8 <= len(data), "Missing MIDI track")
+        length = struct.unpack(">I", data[cursor+4:cursor+8])[0]
+        cursor += 8
+        require(length > 0 and cursor+length <= len(data), "Truncated MIDI track")
+        require(data[cursor:cursor+length].endswith(b"\xff\x2f\x00"), "MIDI track lacks end marker")
+        cursor += length
+    require(cursor == len(data), "Trailing MIDI bytes")
+
+
+def inspect_package(path):
+    path = Path(path)
+    before = path.stat()
+    require(path.is_file() and not path.is_symlink(), "Use a regular .drum file")
+    package = read_json(path, MAX_PACKAGE)
+    require(isinstance(package, dict) and package.get("format") == "drum-song", "Invalid .drum format")
+    integer(package.get("version"), "package version", 1, 2)
+    identifier(package.get("songId"), "embedded songId")
+    integer(package.get("revision"), "embedded revision", 1, 1000000)
+    text(package.get("title"), "package title")
+    track_title = package.get("trackTitle")
+    if track_title is not None:
+        text(track_title, "package trackTitle", empty=True)
+    title = track_title if track_title and track_title.strip() else package["title"]
+    artist = package.get("artist")
+    if artist is None:
+        artist = ""
+    text(artist, "package artist", empty=True)
+    integer(package.get("midiChannel"), "midiChannel", 1, 16)
+    offset = package.get("videoOffsetSeconds")
+    require(type(offset) in (int, float) and math.isfinite(offset) and 0 <= offset <= 3600,
+            "Invalid videoOffsetSeconds")
+    midi = base64.b64decode(package.get("midiBase64", ""), validate=True)
+    require(len(midi) <= 4*1024*1024, "MIDI exceeds 4 MiB")
+    check_midi(midi)
+    video = package.get("video")
+    require(isinstance(video, dict) and video.get("mime") in ("video/mp4", "video/webm"),
+            "Embedded video required")
+    encoded = video.get("base64")
+    require(isinstance(encoded, str) and len(encoded) <= (256*1024*1024+2)//3*4,
+            "Invalid embedded video size")
+    media = base64.b64decode(encoded, validate=True)
+    require(8 < len(media) <= 256*1024*1024, "Invalid video size")
+    require((video["mime"] == "video/mp4" and media[4:8] == b"ftyp")
+            or (video["mime"] == "video/webm" and media[:4] == b"\x1aE\xdf\xa3"), "Video MIME mismatch")
+    # Escaped base64 overhead counts against metadata here, so this cap is conservative.
+    require(before.st_size-len(encoded) <= 8*1024*1024, "Metadata exceeds 8 MiB")
+    # shortcut: one bounded package in memory; use a streaming parser if the 350 MiB app cap grows.
+    video["base64"] = ""
+    del encoded
+    with tempfile.TemporaryDirectory(prefix="drum-public-") as folder:
+        media_path = Path(folder)/("video.mp4" if video["mime"] == "video/mp4" else "video.webm")
+        media_path.write_bytes(media)
+        probe = subprocess.run(["ffprobe", "-v", "error", "-show_streams", "-show_format", "-of", "json",
+                                str(media_path)], capture_output=True, text=True, check=True, timeout=60)
+        info = json.loads(probe.stdout)
+        kinds = {s.get("codec_type") for s in info["streams"]}
+        require({"video", "audio"} <= kinds, "Video must include both video and audio streams")
+        duration = float(info["format"].get("duration", 0))
+        require(math.isfinite(duration) and duration > 0, "Invalid media duration")
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(media_path),
+                        "-map", "0:v:0", "-map", "0:a:0", "-f", "null", "-"],
+                       stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, check=True, timeout=600)
+    with path.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    after = path.stat()
+    require((before.st_ino, before.st_size, before.st_mtime_ns, before.st_ctime_ns)
+            == (after.st_ino, after.st_size, after.st_mtime_ns, after.st_ctime_ns), "Package changed during check")
+    return {"songId": package["songId"], "revision": package["revision"], "title": title,
+            "artist": artist, "sizeBytes": after.st_size,
+            "sha256": digest, "packageVersion": package["version"], "durationSeconds": duration}
+
+
+class HTTPSRedirects(HTTPRedirectHandler):
+    max_redirections = 5
+    max_repeats = 5
+
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        https(newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def download_file(item, path):
+    https(item["url"])
+    deadline = time.monotonic()+120
+    with build_opener(HTTPSRedirects()).open(item["url"], timeout=30) as response, path.open("wb") as output:
+        remaining = item["sizeBytes"]
+        while chunk := response.read(min(1024*1024, remaining+1)):
+            require(time.monotonic() <= deadline, "Download exceeded 120 seconds")
+            remaining -= len(chunk)
+            require(remaining >= 0, "Download exceeds declared size")
+            output.write(chunk)
+    require(remaining == 0, "Download is truncated")
+    with path.open("rb") as stream:
+        require(hashlib.file_digest(stream, "sha256").hexdigest() == item["sha256"], "Download SHA mismatch")
+
+
+def inspect_cover(path):
+    path = Path(path)
+    require(path.is_file() and not path.is_symlink(), "Use a regular cover file")
+    with path.open("rb") as stream:
+        raw = stream.read(MAX_COVER+1)
+    require(0 < len(raw) <= MAX_COVER, "Cover exceeds 1 MiB or is empty")
+    if raw.startswith(b"\xff\xd8\xff"):
+        mime, suffix, codec = "image/jpeg", ".jpg", "mjpeg"
+    elif raw.startswith(b"\x89PNG\r\n\x1a\n"):
+        mime, suffix, codec = "image/png", ".png", "png"
+    else:
+        raise ValueError("Cover must be JPEG or PNG")
+    with tempfile.TemporaryDirectory(prefix="drum-cover-") as folder:
+        image = Path(folder)/("cover"+suffix)
+        image.write_bytes(raw)
+        probe = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                "stream=codec_name,width,height", "-of", "json", str(image)],
+                               capture_output=True, text=True, check=True, timeout=30)
+        streams = json.loads(probe.stdout).get("streams", [])
+        require(len(streams) == 1 and streams[0].get("codec_name") == codec, "Cover MIME mismatch")
+        width, height = streams[0].get("width"), streams[0].get("height")
+        integer(width, "actual cover width", 1, 2048)
+        integer(height, "actual cover height", 1, 2048)
+        subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-xerror", "-i", str(image),
+                        "-frames:v", "1", "-f", "null", "-"], stdout=subprocess.DEVNULL,
+                       stderr=subprocess.PIPE, check=True, timeout=30)
+    return {"sizeBytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest(),
+            "mimeType": mime, "width": width, "height": height}
+
+
+def verify_cover_download(cover):
+    validate_cover(cover)
+    with tempfile.TemporaryDirectory(prefix="drum-cover-download-") as folder:
+        path = Path(folder)/"cover"
+        download_file(cover, path)
+        actual = inspect_cover(path)
+        for key in ("sizeBytes", "sha256", "width", "height", "mimeType"):
+            require(actual[key] == cover[key], f"Downloaded cover {key} mismatch")
+
+
+def verify_download(song):
+    with tempfile.TemporaryDirectory(prefix="drum-download-") as folder:
+        path = Path(folder)/"download.drum"
+        download_file(song, path)
+        actual = inspect_package(path)
+        for key in ("songId", "revision", "sha256", "sizeBytes", "packageVersion"):
+            require(actual[key] == song[key], f"Downloaded package {key} mismatch")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    commands = parser.add_subparsers(dest="command", required=True)
+    entry = commands.add_parser("entry", help="Inspect a .drum and print a song entry; never rewrites the package")
+    entry.add_argument("package", type=Path)
+    entry.add_argument("--url", required=True)
+    entry.add_argument("--attribution", required=True)
+    entry.add_argument("--license", required=True)
+    entry.add_argument("--changes", required=True)
+    cover = commands.add_parser("cover-entry", help="Inspect an existing native cover sidecar; never re-extracts or rewrites it")
+    cover.add_argument("image", type=Path)
+    cover.add_argument("--url", required=True)
+    check = commands.add_parser("check", help="Check catalogue; --download verifies every public file anonymously")
+    check.add_argument("manifest", type=Path)
+    check.add_argument("--previous", type=Path)
+    check.add_argument("--download", action="store_true")
+    check.add_argument("--download-covers", action="store_true", help="Check only cover downloads, without fetching .drum files")
+    check.add_argument("--require-covers", action="store_true", help="Require covers and duration for every authored song")
+    args = parser.parse_args()
+    try:
+        if args.command == "entry":
+            for name in ("attribution", "license", "changes"):
+                text(getattr(args, name), name, 4000)
+            song = inspect_package(args.package)
+            song.update(url=https(args.url), attribution=args.attribution, license=args.license, changes=args.changes)
+            validate(dict(schemaVersion=1, libraryId="entry-check", name="Entry check", songs=[song]))
+            print(json.dumps(song, ensure_ascii=False, indent=2))
+        elif args.command == "cover-entry":
+            cover = dict(inspect_cover(args.image), url=https(args.url))
+            validate_cover(cover)
+            print(json.dumps(cover, ensure_ascii=False, indent=2))
+        else:
+            manifest = read_json(args.manifest, MAX_MANIFEST)
+            songs = validate(manifest, read_json(args.previous, MAX_MANIFEST) if args.previous else None,
+                             require_covers=args.require_covers)
+            missing = sum("cover" not in song for song in songs.values())
+            if missing:
+                print(f"Warning: {missing} songs have no cover; legacy catalogue, visual parity is unavailable", file=sys.stderr)
+            if args.download or args.download_covers:
+                for song in songs.values():
+                    if "cover" in song:
+                        verify_cover_download(song["cover"])
+            if args.download:
+                for song in songs.values():
+                    verify_download(song)
+            checked = "anonymous downloads and media checked" if args.download else "cover downloads checked" if args.download_covers else "catalogue only"
+            print(f"OK: {len(songs)} songs; {checked}")
+    except (ValueError, TypeError, KeyError, OSError, RecursionError, subprocess.SubprocessError) as error:
+        parser.exit(1, f"Check failed: {error}\n")
+
+
+if __name__ == "__main__":
+    main()
