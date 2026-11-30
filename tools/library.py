@@ -95,8 +95,9 @@ def validate_cover(cover):
                 "Invalid cover frameSeconds")
 
 
-def validate(manifest, previous=None, require_covers=False, today=None):
-    """today: UTC date of publication; a song past its availableUntil then blocks publication."""
+def validate(manifest, previous=None, require_covers=False, today=None, require_rights_ref=False):
+    """today: UTC date of publication; a song past its availableUntil then blocks publication.
+    require_rights_ref: the official library's own rule (agreement number DO-YYYY-NN), off for other authors."""
     require(isinstance(manifest, dict), "Manifest must be an object")
     require(type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] == 1,
             "Unsupported schemaVersion")
@@ -139,7 +140,8 @@ def validate(manifest, previous=None, require_covers=False, today=None):
             require(type(value) in (int, float) and math.isfinite(value) and 0 < value <= 7200,
                     "Invalid durationSeconds")
         if "rightsRef" in song:
-            require(isinstance(song["rightsRef"], str) and re.fullmatch(r"DO-[0-9]{4}-[0-9]{2}", song["rightsRef"]),
+            text(song["rightsRef"], "rightsRef")
+            require(not require_rights_ref or re.fullmatch(r"DO-[0-9]{4}-[0-9]{2}", song["rightsRef"]),
                     "Invalid rightsRef: expected agreement number DO-YYYY-NN")
         if "availableUntil" in song:
             until = calendar_day(song["availableUntil"], "availableUntil")
@@ -196,7 +198,7 @@ def validate(manifest, previous=None, require_covers=False, today=None):
                     require(all(new["cover"][k] == old["cover"][k] for k in ("sizeBytes", "width", "height", "mimeType")),
                             "Metadata of an existing cover hash is immutable")
         old_by_id = {old["songId"]: old for old in previous["songs"]}
-        for new in songs:
+        for new in songs if require_rights_ref else ():
             old = old_by_id.get(new["songId"])
             # Songs already published before rightsRef existed only warn; new or changed ones must cite the agreement.
             if old is None or "rightsRef" in old or (new["revision"], new["sha256"]) != (old["revision"], old["sha256"]):
@@ -365,7 +367,9 @@ def main():
     entry.add_argument("--url", required=True)
     entry.add_argument("--attribution", required=True)
     entry.add_argument("--license", required=True)
-    entry.add_argument("--rights-ref", required=True, help="Agreement number DO-YYYY-NN from the private rights registry")
+    entry.add_argument("--rights-ref", help="Optional reference to the rights document behind this song")
+    entry.add_argument("--require-rights-ref", action="store_true",
+                       help="Official library rule: --rights-ref is required and must be an agreement number DO-YYYY-NN")
     entry.add_argument("--changes", required=True)
     cover = commands.add_parser("cover-entry", help="Inspect an existing native cover sidecar; never re-extracts or rewrites it")
     cover.add_argument("image", type=Path)
@@ -376,15 +380,20 @@ def main():
     check.add_argument("--download", action="store_true")
     check.add_argument("--download-covers", action="store_true", help="Check only cover downloads, without fetching .drum files")
     check.add_argument("--require-covers", action="store_true", help="Require covers and duration for every authored song")
+    check.add_argument("--require-rights-ref", action="store_true",
+                       help="Official library rule: new or changed songs need rightsRef DO-YYYY-NN (with --previous)")
     args = parser.parse_args()
     try:
         if args.command == "entry":
             for name in ("attribution", "license", "changes"):
                 text(getattr(args, name), name, 4000)
             song = inspect_package(args.package)
-            song.update(url=https(args.url), attribution=args.attribution, license=args.license, changes=args.changes,
-                        rightsRef=args.rights_ref)
-            validate(dict(schemaVersion=1, libraryId="entry-check", name="Entry check", songs=[song]))
+            require(args.rights_ref is not None or not args.require_rights_ref, "--require-rights-ref needs --rights-ref")
+            song.update(url=https(args.url), attribution=args.attribution, license=args.license, changes=args.changes)
+            if args.rights_ref is not None:
+                song["rightsRef"] = args.rights_ref
+            validate(dict(schemaVersion=1, libraryId="entry-check", name="Entry check", songs=[song]),
+                     require_rights_ref=args.require_rights_ref)
             print(json.dumps(song, ensure_ascii=False, indent=2))
         elif args.command == "cover-entry":
             cover = dict(inspect_cover(args.image), url=https(args.url))
@@ -393,9 +402,10 @@ def main():
         else:
             manifest = read_json(args.manifest, MAX_MANIFEST)
             songs = validate(manifest, read_json(args.previous, MAX_MANIFEST) if args.previous else None,
-                             require_covers=args.require_covers, today=utc_today())
+                             require_covers=args.require_covers, today=utc_today(),
+                             require_rights_ref=args.require_rights_ref)
             unreferenced = sum("rightsRef" not in song for song in songs.values())
-            if unreferenced:
+            if unreferenced and args.require_rights_ref:
                 print(f"Warning: {unreferenced} songs have no rightsRef; new or changed songs require it with --previous", file=sys.stderr)
             missing = sum("cover" not in song for song in songs.values())
             if missing:

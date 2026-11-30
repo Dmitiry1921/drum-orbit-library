@@ -77,9 +77,14 @@ python3 tools/library.py entry '/absolute/path/Artist - Title.drum' \
   --url 'https://files.example.org/song-id/r1/sha256.drum' \
   --attribution 'Утверждённая публичная атрибуция' \
   --license 'Утверждённые публичные условия распространения' \
-  --rights-ref 'DO-2026-01' \
-  --changes 'Первая опубликованная редакция'
+  --changes 'Первая опубликованная редакция' \
+  --rights-ref 'DO-2026-01' --require-rights-ref
 ```
+
+`--rights-ref` и `--require-rights-ref` — правило официальной библиотеки Drum Orbit: каждая
+её песня ссылается на номер договора `DO-ГГГГ-NN` из приватного реестра прав владельца
+([подробнее](github-library.md#ссылка-на-договор-rightsref)). Наша публикация всегда передаёт
+`--require-rights-ref` и в `entry`, и в `check`. Автору своей библиотеки оба флага не нужны.
 
 Это пример с несуществующим адресом. При реальной подготовке подставить утверждённый
 адрес редакции; результат сохранить в `staging/` и включить в каталог вручную.
@@ -90,8 +95,8 @@ python3 tools/library.py entry '/absolute/path/Artist - Title.drum' \
 Проверка нового каталога относительно последнего опубликованного:
 
 ```sh
-python3 tools/library.py check staging/library.json --previous staging/previous-library.json
-python3 tools/library.py check staging/library.json --previous staging/previous-library.json --download
+python3 tools/library.py check staging/library.json --previous staging/previous-library.json --require-rights-ref
+python3 tools/library.py check staging/library.json --previous staging/previous-library.json --require-rights-ref --download
 ```
 
 Для нового авторского каталога добавить `--require-covers`: он требует sidecar обложку
@@ -174,7 +179,7 @@ GitHub-подключение обнаруживает каталог в default
    область раньше выбора конкретных материалов; локальные staging/reports игнорируются.
 5. Для новой песни закрепить `songId`, для изменённого пакета увеличить `revision`.
    Адрес редакции включает отдельный tag/ключ и SHA или номер редакции. Не заменять asset
-   и не переиспользовать адрес. Проверить предлагаемый каталог через `--previous`.
+   и не переиспользовать адрес. Проверить предлагаемый каталог через `--previous --require-rights-ref`.
 6. Опубликовать **только утверждённые пакеты** в новом immutable release (draft → assets →
    publish). Каталог пока остаётся прежним. При неудаче он продолжает ссылаться на рабочие
    файлы. У публикации пакета есть собственная публичность даже без записи в каталоге.

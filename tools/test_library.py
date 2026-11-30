@@ -41,34 +41,74 @@ class CatalogueTests(unittest.TestCase):
             library.validate(self.manifest, today=library.date(2028, 1, 1))
         library.validate(self.manifest, previous=self.manifest)
 
-    def test_rights_ref(self):
+    def test_rights_ref_is_optional_free_text_for_authors(self):
         song = self.manifest["songs"][0]
-        for bad in ("DO-2026-1", "do-2026-01", "DO-26-01", "DO-2026-01 ", "2026-11-arizona-dream", "", 1, None):
+        for ref in ("DO-2026-1", "contract 7 / 2025", "любая ссылка автора"):
+            song["rightsRef"] = ref
+            library.validate(self.manifest)
+        for bad in ("", "   ", "x"*201, 1, None):
             with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "rightsRef"):
                 song["rightsRef"] = bad
                 library.validate(self.manifest)
-        song["rightsRef"] = "DO-2026-01"
-        library.validate(self.manifest)
 
-    def test_rights_ref_required_for_new_and_changed_songs(self):
+    def test_official_rights_ref_format(self):
+        song = self.manifest["songs"][0]
+        for bad in ("DO-2026-1", "do-2026-01", "DO-26-01", "DO-2026-01 ", "2026-11-arizona-dream"):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "rightsRef"):
+                song["rightsRef"] = bad
+                library.validate(self.manifest, require_rights_ref=True)
+        song["rightsRef"] = "DO-2026-01"
+        library.validate(self.manifest, require_rights_ref=True)
+
+    def test_official_rights_ref_required_for_new_and_changed_songs(self):
         previous = copy.deepcopy(self.manifest)
         candidate = copy.deepcopy(self.manifest)
         candidate["catalogRevision"] = previous["catalogRevision"] + 1
-        library.validate(candidate, previous)  # songs already published without rightsRef stay valid
+        library.validate(candidate, previous, require_rights_ref=True)  # already published songs stay valid
         added = dict(copy.deepcopy(candidate["songs"][0]), songId="added-song")
+        library.validate(dict(candidate, songs=candidate["songs"]+[added]), previous)  # other authors: optional
         with self.assertRaisesRegex(ValueError, "added-song needs rightsRef"):
-            library.validate(dict(candidate, songs=candidate["songs"]+[added]), previous)
-        library.validate(dict(candidate, songs=candidate["songs"]+[dict(added, rightsRef="DO-2026-01")]), previous)
+            library.validate(dict(candidate, songs=candidate["songs"]+[added]), previous, require_rights_ref=True)
+        library.validate(dict(candidate, songs=candidate["songs"]+[dict(added, rightsRef="DO-2026-01")]), previous,
+                         require_rights_ref=True)
         changed = copy.deepcopy(candidate)
         changed["songs"][0].update(revision=previous["songs"][0]["revision"]+1, sha256="f"*64,
                                    url=previous["songs"][0]["url"]+"?r=next")
-        with self.assertRaisesRegex(ValueError, "needs rightsRef"):
-            library.validate(changed, previous)
-        changed["songs"][0]["rightsRef"] = "DO-2026-01"
         library.validate(changed, previous)
-        previous["songs"][0]["rightsRef"] = "DO-2026-01"
         with self.assertRaisesRegex(ValueError, "needs rightsRef"):
-            library.validate(candidate, previous)
+            library.validate(changed, previous, require_rights_ref=True)
+        changed["songs"][0]["rightsRef"] = "DO-2026-01"
+        library.validate(changed, previous, require_rights_ref=True)
+        previous["songs"][0]["rightsRef"] = "DO-2026-01"
+        library.validate(candidate, previous)
+        with self.assertRaisesRegex(ValueError, "needs rightsRef"):
+            library.validate(candidate, previous, require_rights_ref=True)
+
+    def test_cli_rights_ref_only_with_flag(self):
+        previous = copy.deepcopy(self.manifest)
+        self.manifest["catalogRevision"] += 1
+        self.manifest["songs"].append(dict(copy.deepcopy(self.manifest["songs"][0]), songId="added-song"))
+        with tempfile.TemporaryDirectory() as folder:
+            paths = {name: Path(folder)/f"{name}.json" for name in ("candidate", "previous")}
+            paths["candidate"].write_text(json.dumps(self.manifest))
+            paths["previous"].write_text(json.dumps(previous))
+            command = ["python3", str(HERE/"tools/library.py"), "check", str(paths["candidate"]), "--previous", str(paths["previous"])]
+            plain = subprocess.run(command, capture_output=True, text=True)
+            self.assertEqual(plain.returncode, 0, plain.stderr)
+            self.assertNotIn("rightsRef", plain.stderr)
+            official = subprocess.run(command + ["--require-rights-ref"], capture_output=True, text=True)
+            self.assertEqual(official.returncode, 1)
+            self.assertIn("added-song needs rightsRef", official.stderr)
+
+    def test_available_until_is_optional(self):
+        self.assertTrue(all("availableUntil" not in song for song in self.manifest["songs"]))
+        library.validate(self.manifest, today=library.date(9999, 12, 31))
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"library.json"
+            path.write_text(json.dumps(self.manifest))
+            result = subprocess.run(["python3", str(HERE/"tools/library.py"), "check", str(path)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 0, result.stderr)
 
     def test_cli_rejects_expired_song(self):
         self.manifest["songs"][0]["availableUntil"] = "2020-01-01"
@@ -210,7 +250,6 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "new immutable URL"):
             library.validate(self.manifest, old)
         self.manifest["songs"][0]["url"] = "https://files.example.org/synthetic/r2.drum"
-        self.manifest["songs"][0]["rightsRef"] = "DO-2026-01"
         library.validate(self.manifest, old)
         with self.assertRaisesRegex(ValueError, "downgrade"):
             rollback = copy.deepcopy(old)
@@ -318,15 +357,21 @@ class PackageTests(unittest.TestCase):
     def test_optional_artist_and_entry_command(self):
         path = self.root/"optional-artist.drum"
         path.write_text(json.dumps(dict(self.package, artist=None)))
-        result = subprocess.run(["python3", str(HERE/"tools/library.py"), "entry", str(path),
-                                 "--url", "https://files.example.org/synthetic/r1.drum",
-                                 "--attribution", "Synthetic test", "--license", "Synthetic test only",
-                                 "--changes", "Synthetic first revision", "--rights-ref", "DO-2026-01"],
-                                capture_output=True, text=True, check=True)
+        command = ["python3", str(HERE/"tools/library.py"), "entry", str(path),
+                   "--url", "https://files.example.org/synthetic/r1.drum",
+                   "--attribution", "Synthetic test", "--license", "Synthetic test only",
+                   "--changes", "Synthetic first revision"]
+        result = subprocess.run(command, capture_output=True, text=True, check=True)
         entry = json.loads(result.stdout)
         self.assertEqual(entry["artist"], "")
-        self.assertEqual(entry["rightsRef"], "DO-2026-01")
+        self.assertNotIn("rightsRef", entry)
         library.validate(dict(schemaVersion=1, libraryId="synthetic.cli", name="CLI", songs=[entry]))
+        for extra in (["--require-rights-ref"], ["--require-rights-ref", "--rights-ref", "contract 7"]):
+            with self.subTest(extra=extra):
+                self.assertEqual(subprocess.run(command + extra, capture_output=True, text=True).returncode, 1)
+        official = subprocess.run(command + ["--require-rights-ref", "--rights-ref", "DO-2026-01"],
+                                  capture_output=True, text=True, check=True)
+        self.assertEqual(json.loads(official.stdout)["rightsRef"], "DO-2026-01")
 
     def test_track_title_preferred_without_changing_package(self):
         for track_title in (None, "", "   ", "Synthetic click"):
