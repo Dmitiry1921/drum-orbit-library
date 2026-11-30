@@ -4,7 +4,8 @@
 `catalog/library.json` в ветке `main`; полные `.drum` (видео со звуком и MIDI, работают
 офлайн) лежат в неизменяемых [Releases](../../releases) этого репозитория.
 
-Сейчас в библиотеке EP **Arizona Dream — «Lullabies to Escape To»** и клип «The Best Day»,
+Сейчас в библиотеке 18 песен **Arizona Dream**: EP «Lullabies to Escape To», клип «The Best Day»,
+альбом «#BeYourself» и синглы 2026 года «Wicker Man» и «Потолок»,
 опубликованные с разрешения группы. Партии барабанов подобраны на слух по записи
 (MuScriptor + Beat This!), исправления выходят новыми редакциями.
 
