@@ -77,6 +77,7 @@ python3 tools/library.py entry '/absolute/path/Artist - Title.drum' \
   --url 'https://files.example.org/song-id/r1/sha256.drum' \
   --attribution 'Утверждённая публичная атрибуция' \
   --license 'Утверждённые публичные условия распространения' \
+  --rights-ref 'DO-2026-01' \
   --changes 'Первая опубликованная редакция'
 ```
 

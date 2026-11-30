@@ -138,6 +138,9 @@ def validate(manifest, previous=None, require_covers=False, today=None):
             value = song["durationSeconds"]
             require(type(value) in (int, float) and math.isfinite(value) and 0 < value <= 7200,
                     "Invalid durationSeconds")
+        if "rightsRef" in song:
+            require(isinstance(song["rightsRef"], str) and re.fullmatch(r"DO-[0-9]{4}-[0-9]{2}", song["rightsRef"]),
+                    "Invalid rightsRef: expected agreement number DO-YYYY-NN")
         if "availableUntil" in song:
             until = calendar_day(song["availableUntil"], "availableUntil")
             # Older app builds ignore availableUntil, so an expired song must leave the catalogue itself.
@@ -192,6 +195,12 @@ def validate(manifest, previous=None, require_covers=False, today=None):
                 else:
                     require(all(new["cover"][k] == old["cover"][k] for k in ("sizeBytes", "width", "height", "mimeType")),
                             "Metadata of an existing cover hash is immutable")
+        old_by_id = {old["songId"]: old for old in previous["songs"]}
+        for new in songs:
+            old = old_by_id.get(new["songId"])
+            # Songs already published before rightsRef existed only warn; new or changed ones must cite the agreement.
+            if old is None or "rightsRef" in old or (new["revision"], new["sha256"]) != (old["revision"], old["sha256"]):
+                require("rightsRef" in new, f"Song {new['songId']} needs rightsRef: the agreement number from the private rights registry")
     return by_id
 
 
@@ -356,6 +365,7 @@ def main():
     entry.add_argument("--url", required=True)
     entry.add_argument("--attribution", required=True)
     entry.add_argument("--license", required=True)
+    entry.add_argument("--rights-ref", required=True, help="Agreement number DO-YYYY-NN from the private rights registry")
     entry.add_argument("--changes", required=True)
     cover = commands.add_parser("cover-entry", help="Inspect an existing native cover sidecar; never re-extracts or rewrites it")
     cover.add_argument("image", type=Path)
@@ -372,7 +382,8 @@ def main():
             for name in ("attribution", "license", "changes"):
                 text(getattr(args, name), name, 4000)
             song = inspect_package(args.package)
-            song.update(url=https(args.url), attribution=args.attribution, license=args.license, changes=args.changes)
+            song.update(url=https(args.url), attribution=args.attribution, license=args.license, changes=args.changes,
+                        rightsRef=args.rights_ref)
             validate(dict(schemaVersion=1, libraryId="entry-check", name="Entry check", songs=[song]))
             print(json.dumps(song, ensure_ascii=False, indent=2))
         elif args.command == "cover-entry":
@@ -383,6 +394,9 @@ def main():
             manifest = read_json(args.manifest, MAX_MANIFEST)
             songs = validate(manifest, read_json(args.previous, MAX_MANIFEST) if args.previous else None,
                              require_covers=args.require_covers, today=utc_today())
+            unreferenced = sum("rightsRef" not in song for song in songs.values())
+            if unreferenced:
+                print(f"Warning: {unreferenced} songs have no rightsRef; new or changed songs require it with --previous", file=sys.stderr)
             missing = sum("cover" not in song for song in songs.values())
             if missing:
                 print(f"Warning: {missing} songs have no cover; legacy catalogue, visual parity is unavailable", file=sys.stderr)

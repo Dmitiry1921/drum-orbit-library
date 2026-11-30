@@ -41,6 +41,35 @@ class CatalogueTests(unittest.TestCase):
             library.validate(self.manifest, today=library.date(2028, 1, 1))
         library.validate(self.manifest, previous=self.manifest)
 
+    def test_rights_ref(self):
+        song = self.manifest["songs"][0]
+        for bad in ("DO-2026-1", "do-2026-01", "DO-26-01", "DO-2026-01 ", "2026-11-arizona-dream", "", 1, None):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "rightsRef"):
+                song["rightsRef"] = bad
+                library.validate(self.manifest)
+        song["rightsRef"] = "DO-2026-01"
+        library.validate(self.manifest)
+
+    def test_rights_ref_required_for_new_and_changed_songs(self):
+        previous = copy.deepcopy(self.manifest)
+        candidate = copy.deepcopy(self.manifest)
+        candidate["catalogRevision"] = previous["catalogRevision"] + 1
+        library.validate(candidate, previous)  # songs already published without rightsRef stay valid
+        added = dict(copy.deepcopy(candidate["songs"][0]), songId="added-song")
+        with self.assertRaisesRegex(ValueError, "added-song needs rightsRef"):
+            library.validate(dict(candidate, songs=candidate["songs"]+[added]), previous)
+        library.validate(dict(candidate, songs=candidate["songs"]+[dict(added, rightsRef="DO-2026-01")]), previous)
+        changed = copy.deepcopy(candidate)
+        changed["songs"][0].update(revision=previous["songs"][0]["revision"]+1, sha256="f"*64,
+                                   url=previous["songs"][0]["url"]+"?r=next")
+        with self.assertRaisesRegex(ValueError, "needs rightsRef"):
+            library.validate(changed, previous)
+        changed["songs"][0]["rightsRef"] = "DO-2026-01"
+        library.validate(changed, previous)
+        previous["songs"][0]["rightsRef"] = "DO-2026-01"
+        with self.assertRaisesRegex(ValueError, "needs rightsRef"):
+            library.validate(candidate, previous)
+
     def test_cli_rejects_expired_song(self):
         self.manifest["songs"][0]["availableUntil"] = "2020-01-01"
         with tempfile.TemporaryDirectory() as folder:
@@ -181,6 +210,7 @@ class CatalogueTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "new immutable URL"):
             library.validate(self.manifest, old)
         self.manifest["songs"][0]["url"] = "https://files.example.org/synthetic/r2.drum"
+        self.manifest["songs"][0]["rightsRef"] = "DO-2026-01"
         library.validate(self.manifest, old)
         with self.assertRaisesRegex(ValueError, "downgrade"):
             rollback = copy.deepcopy(old)
@@ -291,10 +321,11 @@ class PackageTests(unittest.TestCase):
         result = subprocess.run(["python3", str(HERE/"tools/library.py"), "entry", str(path),
                                  "--url", "https://files.example.org/synthetic/r1.drum",
                                  "--attribution", "Synthetic test", "--license", "Synthetic test only",
-                                 "--changes", "Synthetic first revision"],
+                                 "--changes", "Synthetic first revision", "--rights-ref", "DO-2026-01"],
                                 capture_output=True, text=True, check=True)
         entry = json.loads(result.stdout)
         self.assertEqual(entry["artist"], "")
+        self.assertEqual(entry["rightsRef"], "DO-2026-01")
         library.validate(dict(schemaVersion=1, libraryId="synthetic.cli", name="CLI", songs=[entry]))
 
     def test_track_title_preferred_without_changing_package(self):
