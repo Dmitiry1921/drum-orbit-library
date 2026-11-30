@@ -2,6 +2,7 @@
 """Read-only public catalogue preparation; Python stdlib plus ffmpeg/ffprobe."""
 import argparse
 import base64
+from datetime import date, datetime, timezone
 import hashlib
 import json
 import math
@@ -66,6 +67,19 @@ def https(url):
     return url
 
 
+def utc_today():
+    """availableUntil is inclusive and compared with the current UTC calendar date, like the app."""
+    return datetime.now(timezone.utc).date()
+
+
+def calendar_day(value, label):
+    require(isinstance(value, str) and re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value), f"Invalid {label}")
+    try:
+        return date.fromisoformat(value)
+    except ValueError:
+        raise ValueError(f"Invalid {label}") from None
+
+
 def validate_cover(cover):
     require(isinstance(cover, dict), "Invalid cover object")
     https(cover.get("url"))
@@ -81,7 +95,8 @@ def validate_cover(cover):
                 "Invalid cover frameSeconds")
 
 
-def validate(manifest, previous=None, require_covers=False):
+def validate(manifest, previous=None, require_covers=False, today=None):
+    """today: UTC date of publication; a song past its availableUntil then blocks publication."""
     require(isinstance(manifest, dict), "Manifest must be an object")
     require(type(manifest.get("schemaVersion")) is int and manifest["schemaVersion"] == 1,
             "Unsupported schemaVersion")
@@ -123,6 +138,11 @@ def validate(manifest, previous=None, require_covers=False):
             value = song["durationSeconds"]
             require(type(value) in (int, float) and math.isfinite(value) and 0 < value <= 7200,
                     "Invalid durationSeconds")
+        if "availableUntil" in song:
+            until = calendar_day(song["availableUntil"], "availableUntil")
+            # Older app builds ignore availableUntil, so an expired song must leave the catalogue itself.
+            require(today is None or until >= today,
+                    f"Song {song['songId']} expired after {until}: remove it from the catalogue and withdraw its release")
         if "cover" in song:
             validate_cover(song["cover"])
         if require_covers:
@@ -362,7 +382,7 @@ def main():
         else:
             manifest = read_json(args.manifest, MAX_MANIFEST)
             songs = validate(manifest, read_json(args.previous, MAX_MANIFEST) if args.previous else None,
-                             require_covers=args.require_covers)
+                             require_covers=args.require_covers, today=utc_today())
             missing = sum("cover" not in song for song in songs.values())
             if missing:
                 print(f"Warning: {missing} songs have no cover; legacy catalogue, visual parity is unavailable", file=sys.stderr)

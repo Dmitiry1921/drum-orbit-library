@@ -25,12 +25,39 @@ class CatalogueTests(unittest.TestCase):
         self.manifest["futureField"] = {"ignored": True}
         library.validate(self.manifest)
 
-    def test_github_template_at_standard_path(self):
+    def test_published_catalogue_at_standard_path(self):
         manifest = library.read_json(HERE/"catalog/library.json", library.MAX_MANIFEST)
-        self.assertEqual(library.validate(manifest), {})
-        self.assertEqual(manifest["catalogRevision"], 1)
-        self.assertEqual(manifest["songs"], [])
-        self.assertEqual(manifest["playlists"], [])
+        songs = library.validate(manifest, require_covers=True, today=library.utc_today())
+        self.assertEqual(len(songs), len(manifest["songs"]))
+
+    def test_available_until(self):
+        song = self.manifest["songs"][0]
+        for bad in ("2026-02-30", "2026-2-01", "2026-02-01T00:00:00Z", "20260201", "01.02.2026", "", 20260201, None):
+            with self.subTest(bad=bad), self.assertRaisesRegex(ValueError, "availableUntil"):
+                library.validate(dict(self.manifest, songs=[dict(song, availableUntil=bad)]))
+        song["availableUntil"] = "2027-12-31"
+        library.validate(self.manifest, today=library.date(2027, 12, 31))
+        with self.assertRaisesRegex(ValueError, "expired after 2027-12-31"):
+            library.validate(self.manifest, today=library.date(2028, 1, 1))
+        library.validate(self.manifest, previous=self.manifest)
+
+    def test_cli_rejects_expired_song(self):
+        self.manifest["songs"][0]["availableUntil"] = "2020-01-01"
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder)/"library.json"
+            path.write_text(json.dumps(self.manifest))
+            result = subprocess.run(["python3", str(HERE/"tools/library.py"), "check", str(path)],
+                                    capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("expired", result.stderr)
+            previous = Path(folder)/"previous.json"
+            previous.write_text(json.dumps(self.manifest))
+            del self.manifest["songs"][0]
+            self.manifest["playlists"] = []
+            self.manifest["catalogRevision"] += 1
+            path.write_text(json.dumps(self.manifest))
+            subprocess.run(["python3", str(HERE/"tools/library.py"), "check", str(path), "--previous", str(previous)],
+                           capture_output=True, text=True, check=True)
 
     def test_cover_quality_gate_and_legacy(self):
         library.validate(self.manifest, require_covers=True)
