@@ -8,17 +8,22 @@ import json
 import math
 from pathlib import Path
 import re
+import stat
 import struct
 import subprocess
 import sys
 import tempfile
 import time
+import zipfile
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, build_opener
 
 MAX_PACKAGE = 350 * 1024 * 1024
 MAX_MANIFEST = 4 * 1024 * 1024
 MAX_COVER = 1024 * 1024
+# .drum v3 (DrumApp groove/native/docs/drum-package-v3.md): a stored ZIP with these entries only.
+V3_ENTRIES = {"song.json": 8*1024*1024, "part.mid": 4*1024*1024, "editor.mid": 4*1024*1024,
+              "cover.jpg": 1_050_000, "video.mp4": 256*1024*1024, "video.webm": 256*1024*1024}
 
 
 def require(condition, message):
@@ -118,7 +123,7 @@ def validate(manifest, previous=None, require_covers=False, today=None, require_
         by_id[song["songId"]] = song
         integer(song.get("revision"), "revision", 1, 1000000)
         integer(song.get("sizeBytes"), "sizeBytes", 1, MAX_PACKAGE)
-        integer(song.get("packageVersion"), "packageVersion", 1, 2)
+        integer(song.get("packageVersion"), "packageVersion", 1, 3)
         text(song.get("title"), "title")
         text(song.get("artist"), "artist", empty=True)
         https(song.get("url"))
@@ -223,13 +228,53 @@ def check_midi(data):
     require(cursor == len(data), "Trailing MIDI bytes")
 
 
+def read_v3(path):
+    """Metadata, MIDI and video of a v3 package; every entry is read, so every CRC is checked."""
+    try:
+        with zipfile.ZipFile(path) as archive:
+            infos = archive.infolist()
+            names = [info.filename for info in infos]
+            require(archive.comment == b"" and len(names) == len(set(names)) and set(names) <= set(V3_ENTRIES),
+                    "Disallowed or duplicate entry in .drum v3")
+            for info in infos:
+                kind = stat.S_IFMT(info.external_attr >> 16)
+                require(info.compress_type == zipfile.ZIP_STORED and info.flag_bits & ~0x800 == 0
+                        and kind not in (stat.S_IFLNK, stat.S_IFDIR), f"Entry {info.filename} must be a stored plain file")
+                require(info.file_size <= V3_ENTRIES[info.filename], f"Entry {info.filename} exceeds its limit")
+            entries = {name: archive.read(name) for name in names}
+    except zipfile.BadZipFile as error:
+        raise ValueError(f"Damaged .drum v3: {error}") from error
+    require("song.json" in entries and "part.mid" in entries, "song.json and part.mid required")
+    def invalid_constant(value):
+        raise ValueError(f"Invalid JSON number: {value}")
+    package = json.loads(entries["song.json"], object_pairs_hook=unique_object, parse_constant=invalid_constant)
+    require(isinstance(package, dict) and package.get("version") == 3 and "midiBase64" not in package,
+            "song.json of v3 must say version 3 and keep MIDI in part.mid")
+    video = package.get("video")
+    require(isinstance(video, dict) and set(video) == {"mime"} and video["mime"] in ("video/mp4", "video/webm"),
+            "Embedded video required")
+    sync = package.get("syncSettings", {})
+    require(isinstance(sync, dict) and "coverJPEG" not in sync and "editorMIDI" not in sync,
+            "Cover and editor MIDI belong in cover.jpg and editor.mid")
+    wanted = "video.mp4" if video["mime"] == "video/mp4" else "video.webm"
+    require(wanted in entries and len([n for n in entries if n.startswith("video.")]) == 1, "Video MIME mismatch")
+    require("cover.jpg" not in entries or entries["cover.jpg"].startswith(b"\xff\xd8\xff"), "cover.jpg is not JPEG")
+    return package, entries["part.mid"], entries[wanted]
+
+
 def inspect_package(path):
     path = Path(path)
     before = path.stat()
     require(path.is_file() and not path.is_symlink(), "Use a regular .drum file")
-    package = read_json(path, MAX_PACKAGE)
+    require(before.st_size <= MAX_PACKAGE, f"File exceeds {MAX_PACKAGE} bytes")
+    with path.open("rb") as stream:
+        v3 = stream.read(4) == b"PK\x03\x04"
+    if v3:
+        package, midi, media = read_v3(path)
+    else:
+        package = read_json(path, MAX_PACKAGE)
     require(isinstance(package, dict) and package.get("format") == "drum-song", "Invalid .drum format")
-    integer(package.get("version"), "package version", 1, 2)
+    integer(package.get("version"), "package version", 1, 3 if v3 else 2)
     identifier(package.get("songId"), "embedded songId")
     integer(package.get("revision"), "embedded revision", 1, 1000000)
     text(package.get("title"), "package title")
@@ -245,24 +290,24 @@ def inspect_package(path):
     offset = package.get("videoOffsetSeconds")
     require(type(offset) in (int, float) and math.isfinite(offset) and 0 <= offset <= 3600,
             "Invalid videoOffsetSeconds")
-    midi = base64.b64decode(package.get("midiBase64", ""), validate=True)
+    video = package.get("video")
+    if not v3:
+        midi = base64.b64decode(package.get("midiBase64", ""), validate=True)
+        require(isinstance(video, dict) and video.get("mime") in ("video/mp4", "video/webm"),
+                "Embedded video required")
+        encoded = video.get("base64")
+        require(isinstance(encoded, str) and len(encoded) <= (256*1024*1024+2)//3*4,
+                "Invalid embedded video size")
+        media = base64.b64decode(encoded, validate=True)
+        # Escaped base64 overhead counts against metadata here, so this cap is conservative.
+        require(before.st_size-len(encoded) <= 8*1024*1024, "Metadata exceeds 8 MiB")
+        del encoded
     require(len(midi) <= 4*1024*1024, "MIDI exceeds 4 MiB")
     check_midi(midi)
-    video = package.get("video")
-    require(isinstance(video, dict) and video.get("mime") in ("video/mp4", "video/webm"),
-            "Embedded video required")
-    encoded = video.get("base64")
-    require(isinstance(encoded, str) and len(encoded) <= (256*1024*1024+2)//3*4,
-            "Invalid embedded video size")
-    media = base64.b64decode(encoded, validate=True)
     require(8 < len(media) <= 256*1024*1024, "Invalid video size")
     require((video["mime"] == "video/mp4" and media[4:8] == b"ftyp")
-            or (video["mime"] == "video/webm" and media[:4] == b"\x1aE\xdf\xa3"), "Video MIME mismatch")
-    # Escaped base64 overhead counts against metadata here, so this cap is conservative.
-    require(before.st_size-len(encoded) <= 8*1024*1024, "Metadata exceeds 8 MiB")
+            or (video["mime"] == "video/webm" and media[:4] == b"\x1a\x45\xdf\xa3"), "Video MIME mismatch")
     # shortcut: one bounded package in memory; use a streaming parser if the 350 MiB app cap grows.
-    video["base64"] = ""
-    del encoded
     with tempfile.TemporaryDirectory(prefix="drum-public-") as folder:
         media_path = Path(folder)/("video.mp4" if video["mime"] == "video/mp4" else "video.webm")
         media_path.write_bytes(media)

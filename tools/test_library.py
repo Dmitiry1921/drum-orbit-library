@@ -7,6 +7,7 @@ import struct
 import subprocess
 import tempfile
 import unittest
+import zipfile
 from unittest.mock import patch
 
 import library
@@ -326,6 +327,59 @@ class PackageTests(unittest.TestCase):
         self.assertEqual(result["sizeBytes"], len(before))
         self.assertEqual(result["songId"], "synthetic-click")
         self.assertEqual(path.read_bytes(), before)
+
+    def write_v3(self, path, song=None, entries=None, compress=None, attributes=None, comment=b""):
+        """.drum v3: stored ZIP of song.json, part.mid and the video (DrumApp docs/drum-package-v3.md)."""
+        package = dict(self.package)
+        midi, video = base64.b64decode(package.pop("midiBase64")), base64.b64decode(package["video"]["base64"])
+        package.update(version=3, video={"mime": "video/mp4"})
+        files = {"song.json": json.dumps(dict(package, **(song or {}))).encode(), "part.mid": midi, "video.mp4": video}
+        files.update(entries or {})
+        with zipfile.ZipFile(path, "w") as archive:
+            for name, data in files.items():
+                if data is None:
+                    continue
+                info = zipfile.ZipInfo(name, (1980, 1, 1, 0, 0, 0))
+                info.compress_type = compress.get(name, zipfile.ZIP_STORED) if compress else zipfile.ZIP_STORED
+                info.external_attr = (attributes or {}).get(name, 0o100644) << 16
+                archive.writestr(info, data)
+            archive.comment = comment
+
+    def test_v3_package(self):
+        path = self.root/"synthetic-v3.drum"
+        self.write_v3(path)
+        before = path.read_bytes()
+        result = library.inspect_package(path)
+        self.assertEqual((result["packageVersion"], result["songId"]), (3, "synthetic-click"))
+        self.assertEqual(result["sha256"], hashlib.sha256(before).hexdigest())
+        self.assertEqual(path.read_bytes(), before)
+
+    def test_v3_broken(self):
+        cases = {"path traversal": dict(entries={"../song.json": b"{}"}),
+                 "unknown entry": dict(entries={"notes.txt": b"hi"}),
+                 "symlink": dict(attributes={"part.mid": 0o120777}),
+                 "compressed": dict(compress={"part.mid": zipfile.ZIP_DEFLATED}),
+                 "missing MIDI": dict(entries={"part.mid": None}),
+                 "base64 left in song.json": dict(song={"midiBase64": "TVRoZA=="}),
+                 "version 2 inside ZIP": dict(song={"version": 2}),
+                 "MIME mismatch": dict(song={"video": {"mime": "video/webm"}}),
+                 "cover not JPEG": dict(entries={"cover.jpg": b"png"}),
+                 "archive comment": dict(comment=b"note")}
+        for name, options in cases.items():
+            with self.subTest(name):
+                path = self.root/"broken-v3.drum"
+                self.write_v3(path, **options)
+                with self.assertRaises(ValueError):
+                    library.inspect_package(path)
+        good = self.root/"good-v3.drum"
+        self.write_v3(good)
+        data = good.read_bytes()
+        for name, broken in {"CRC": data[:200] + bytes([data[200] ^ 1]) + data[201:], "truncated": data[:len(data)//2]}.items():
+            with self.subTest(name):
+                path = self.root/"broken-v3.drum"
+                path.write_bytes(broken)
+                with self.assertRaises(ValueError):
+                    library.inspect_package(path)
 
     def test_link_only_broken_midi_and_video(self):
         for changes in ({"video": {"url": "https://example.org/video.mp4"}},
