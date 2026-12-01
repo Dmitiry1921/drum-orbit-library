@@ -3,21 +3,21 @@
   "libraryId": "app.drumorbit.public",
   "name": "Drum Orbit",
   "description": "Songs published with the artists' permission. Публичная библиотека Drum Orbit: песни, опубликованные с разрешения исполнителей.",
-  "catalogRevision": 3,
+  "catalogRevision": 4,
   "songs": [
     {
       "songId": "agent:FB9B0F4A-3322-496A-943D-BF4B75C94A1F",
-      "revision": 8,
+      "revision": 9,
       "title": "Axel",
       "artist": "Arizona Dream",
-      "sizeBytes": 21948781,
-      "sha256": "4069f2ef7113ef2ae6ecf58e57cc029b22c39afa30424cbaeb2e21e7e192df44",
-      "packageVersion": 2,
+      "sizeBytes": 16461951,
+      "sha256": "b5ec5b71460e2caa53e2c62587259847d2419f4f287aab6eb1d929b47c9feeba",
+      "packageVersion": 3,
       "durationSeconds": 248.835011,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-axel-r8.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-axel-r9.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 8: удары партии выровнены по сетке (шестнадцатые, явные триоли — по триолям).",
+      "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 103042,
         "sha256": "c827d0dbddb3b48fcd1bd7a37ad1f1d76b444492c4837f49fe6606a54cb75123",
@@ -27,21 +27,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-axel-r8.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 4
+      "difficulty": 4,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:A4C74137-4658-4273-94B3-22DB3E60FC24",
-      "revision": 8,
+      "revision": 9,
       "title": "LET ME IN",
       "artist": "Arizona Dream",
-      "sizeBytes": 19246985,
-      "sha256": "fa4acc9b429a59bbbeb1c74994a61ff5a317cc2403f95232c4a3e84a3d8bcc6f",
-      "packageVersion": 2,
+      "sizeBytes": 14435594,
+      "sha256": "93c03529d56e3fab52ff9a2339aa2f7eb635d98942fd3a71ebc6461c00f70364",
+      "packageVersion": 3,
       "durationSeconds": 217.510998,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-let-me-in-r8.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-let-me-in-r9.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 8: удары партии выровнены по сетке (шестнадцатые, явные триоли — по триолям).",
+      "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 102355,
         "sha256": "2a855c47e5f6744bcd7b32672790dd53e3f51100e915f3e7d6a14017dfdb608d",
@@ -51,21 +52,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-let-me-in-r8.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 6
+      "difficulty": 6,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:43F97B60-4370-4ED2-A2C0-05A1DDB34AA2",
-      "revision": 5,
+      "revision": 6,
       "title": "Soda Can",
       "artist": "Arizona Dream",
-      "sizeBytes": 19678375,
-      "sha256": "df44f56d56ba608ea5927c68496a7c3504a2f71ee8da4f928be2c7d177179e38",
-      "packageVersion": 2,
+      "sizeBytes": 14759134,
+      "sha256": "d4b411245a6ee8fb7e6e3ace89a74e16616b3ff0cdc4680de2325b948a9d57f5",
+      "packageVersion": 3,
       "durationSeconds": 103.723537,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-soda-can-r5.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-soda-can-r6.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 5: удары партии выровнены по сетке (шестнадцатые, явные триоли — по триолям).",
+      "changes": "Редакция 6: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 12199,
         "sha256": "cc4af4a143f1b5d610bb79bc03b7751a746ded144a7cef9e0234875ea4a76624",
@@ -75,21 +77,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-soda-can-r5.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 8
+      "difficulty": 8,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:0BC3BBA2-1942-479C-82DE-917491D48559",
-      "revision": 8,
+      "revision": 9,
       "title": "Song from the Black Hole",
       "artist": "Arizona Dream",
-      "sizeBytes": 23793807,
-      "sha256": "0876a2de49c55739a8146a2ba33d062fd3539a20cfbf2e4315aafcdb85c53819",
-      "packageVersion": 2,
+      "sizeBytes": 17845717,
+      "sha256": "56fbc32e63491cbd8ba339dfafd77d227bfe0c90b8b3da47c71b0890229f0018",
+      "packageVersion": 3,
       "durationSeconds": 271.498005,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-song-from-the-black-hole-r8.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-song-from-the-black-hole-r9.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 8: удары партии выровнены по сетке (шестнадцатые, явные триоли — по триолям).",
+      "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 102355,
         "sha256": "2a855c47e5f6744bcd7b32672790dd53e3f51100e915f3e7d6a14017dfdb608d",
@@ -99,21 +102,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-song-from-the-black-hole-r8.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 5
+      "difficulty": 5,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:C42B8048-AF67-4A78-8EB6-80102249C22C",
-      "revision": 5,
+      "revision": 6,
       "title": "The Best Day",
       "artist": "Arizona Dream",
-      "sizeBytes": 82567161,
-      "sha256": "d0f8d15367d428860430ec1b93d603f1f3f088e83f3ce501394cb6d4c4999f50",
-      "packageVersion": 2,
+      "sizeBytes": 61925727,
+      "sha256": "79a0a5bf420eb6c756a50dc598506c22f639d243851c65c0a9d7b8057080e649",
+      "packageVersion": 3,
       "durationSeconds": 163.282721,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-the-best-day-r5.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-the-best-day-r6.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 5: удары партии выровнены по сетке (шестнадцатые, явные триоли — по триолям).",
+      "changes": "Редакция 6: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 23410,
         "sha256": "5e917918565d90b8cb70706cfa6691d4ebff756c26f116e6177ce1127e011e10",
@@ -123,21 +127,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-the-best-day-r5.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 6
+      "difficulty": 6,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:920626CD-991D-47EE-8F26-230F6859B93F",
-      "revision": 8,
+      "revision": 9,
       "title": "Thousand Faced Hero",
       "artist": "Arizona Dream",
-      "sizeBytes": 19783901,
-      "sha256": "52935c43ff659bed54bfc6b96c9cc3c60cb93db2cc7cc15503043eab2a99f5ed",
-      "packageVersion": 2,
+      "sizeBytes": 14838285,
+      "sha256": "37e654d787d64e487bae7790d02a3a65d5df62053fc13b990e0e2e36d92f1fbc",
+      "packageVersion": 3,
       "durationSeconds": 225.010998,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-thousand-faced-hero-r8.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-thousand-faced-hero-r9.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 8: удары партии выровнены по сетке (шестнадцатые, явные триоли — по триолям).",
+      "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 102355,
         "sha256": "2a855c47e5f6744bcd7b32672790dd53e3f51100e915f3e7d6a14017dfdb608d",
@@ -147,21 +152,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-thousand-faced-hero-r8.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 5
+      "difficulty": 5,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:DB5DA00E-01BF-4954-810C-AEA4FA21340E",
-      "revision": 3,
+      "revision": 4,
       "title": "Intro Station",
       "artist": "Arizona Dream",
-      "sizeBytes": 9430347,
-      "sha256": "a7d0f9cb415110792b179ee4ea2166473ef214d7f923b90477b48540719598b7",
-      "packageVersion": 2,
+      "sizeBytes": 7073119,
+      "sha256": "1e2d163caec5f666d41d8bdefd8b544273598443a3e5191feeb878ca4f9a1502",
+      "packageVersion": 3,
       "durationSeconds": 140.398005,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-intro-station-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-intro-station-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 79480,
         "sha256": "61abfd936780692991129e22e530711832cb78e08086c055d2e1d5088affa368",
@@ -171,21 +177,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-intro-station-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 6
+      "difficulty": 6,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:F7944438-0F1C-411F-952A-4EBD5FC4F88C",
-      "revision": 3,
+      "revision": 4,
       "title": "Lifelong Train",
       "artist": "Arizona Dream",
-      "sizeBytes": 136521722,
-      "sha256": "16028b16a5a74d1225ae929b9eb2088c205422319b887167e3eb025a1a1bc1ad",
-      "packageVersion": 2,
+      "sizeBytes": 102391651,
+      "sha256": "0d6be18c536d2bf3980bb18cd6c0836c5659ae83083dfbbb62f5a18228ea4b3d",
+      "packageVersion": 3,
       "durationSeconds": 218.221134,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-lifelong-train-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-lifelong-train-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 31308,
         "sha256": "38a330c72af3d8b73380fbcbc6dda0444df0b9e2d527bbe30746cebbd70c0536",
@@ -195,21 +202,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-lifelong-train-r3.jpg"
       },
       "videoHeight": 1072,
-      "difficulty": 6
+      "difficulty": 6,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:93D4337C-EF0B-4A88-9484-2092444721D2",
-      "revision": 3,
+      "revision": 4,
       "title": "I Was in Love with You and All You Got Was This Stupid Song Written About Love",
       "artist": "Arizona Dream",
-      "sizeBytes": 15299029,
-      "sha256": "f21006f3abdc85eebf36549c022a3ecec223514924bdf03ad72e36f3dccceeee",
-      "packageVersion": 2,
+      "sizeBytes": 11474664,
+      "sha256": "14c5ea60c5bb3affa0a4853b57fb1ecdb6499362059b89dd75df6ae392ceb8f0",
+      "packageVersion": 3,
       "durationSeconds": 228.007007,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-i-was-in-love-with-you-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-i-was-in-love-with-you-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 80335,
         "sha256": "cd9af392525d37128a3d39b6835af33e1e3ae8220dd06f471efe38a71f955083",
@@ -219,21 +227,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-i-was-in-love-with-you-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 6
+      "difficulty": 6,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:62BA1AC6-E960-4AE9-AEA4-B9E9AA5F52A9",
-      "revision": 3,
+      "revision": 4,
       "title": "Keep Silent",
       "artist": "Arizona Dream",
-      "sizeBytes": 14967982,
-      "sha256": "02865e18ae9a45f7a38a67bddef3b4591669c36e6b338367338e8024f79c809e",
-      "packageVersion": 2,
+      "sizeBytes": 11226345,
+      "sha256": "e4ab814030c5acb665b9ba91ec11d2dd7469b396e266036afe349469beff0eca",
+      "packageVersion": 3,
       "durationSeconds": 188.183991,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-keep-silent-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-keep-silent-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 76216,
         "sha256": "c96b95bf43d4303866a11eb8bb3fd454025850dca07f44d1b5c92118636fbdd9",
@@ -243,21 +252,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-keep-silent-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 6
+      "difficulty": 6,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:EE1FAE5F-B053-46B3-845C-84DF2F2D02E7",
-      "revision": 3,
+      "revision": 4,
       "title": "Country of Dreams",
       "artist": "Arizona Dream",
-      "sizeBytes": 13629115,
-      "sha256": "815396e42320b4e67ed4182fb77ee77a98a25cb4f7ace2e8a61193ba034a968c",
-      "packageVersion": 2,
+      "sizeBytes": 10222195,
+      "sha256": "607bb0667601e5205b61cc325c7cdfa8a28c1b10b0c33807b1b0d7e837b183bb",
+      "packageVersion": 3,
       "durationSeconds": 204.043991,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-country-of-dreams-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-country-of-dreams-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 79470,
         "sha256": "3db112650123787c9e7bb85a93a852ef52c99cc85a77a919af64268773eeafa5",
@@ -267,21 +277,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-country-of-dreams-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 5
+      "difficulty": 5,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:75F40D8E-3D03-4589-B8B4-4D006868A13A",
-      "revision": 3,
+      "revision": 4,
       "title": "No One Likes Me",
       "artist": "Arizona Dream",
-      "sizeBytes": 12473230,
-      "sha256": "5a5bedb49dd3cb0db0e7618f10e882eda7c1c4fe25746a9352f823fd9cec31b8",
-      "packageVersion": 2,
+      "sizeBytes": 9355280,
+      "sha256": "b34316f9cfa0573587cd18869d6a3921824db40e8bf1251a06caae0371cfc103",
+      "packageVersion": 3,
       "durationSeconds": 182.402993,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-no-one-likes-me-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-no-one-likes-me-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 75203,
         "sha256": "53b9b50d71706afc9cf08e5680ce1a70dbde32862e8d4b6c87731f51fc095d99",
@@ -291,21 +302,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-no-one-likes-me-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 3
+      "difficulty": 3,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:64D18D71-1169-4F94-ABC4-A8F4E3E21EAF",
-      "revision": 3,
+      "revision": 4,
       "title": "Touch the Stars",
       "artist": "Arizona Dream",
-      "sizeBytes": 11833093,
-      "sha256": "fb164f1f13fe9d922a94191495f0ae68c02bf97f8241972a518441b576845bcb",
-      "packageVersion": 2,
+      "sizeBytes": 8875178,
+      "sha256": "fb9576581e457e6f40f7a400bae318b4ea0fe20432d152d015d4948a6643dfb6",
+      "packageVersion": 3,
       "durationSeconds": 176.157007,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-touch-the-stars-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-touch-the-stars-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 80326,
         "sha256": "d52236bddcca0e3688b11708a7fda6b20d39b5a6a55afd380e9fe6ecbf445353",
@@ -315,21 +327,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-touch-the-stars-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 5
+      "difficulty": 5,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:5373AC49-0D64-4F18-BA73-DE1FB035CD55",
-      "revision": 3,
+      "revision": 4,
       "title": "Storm Inside",
       "artist": "Arizona Dream",
-      "sizeBytes": 16216475,
-      "sha256": "f9eaccca41663992492bdf48b233b79ac94e55c69911caf81a0a895a13e0d5ec",
-      "packageVersion": 2,
+      "sizeBytes": 12162713,
+      "sha256": "c6006d505dde23c27a6987c2608e8d206970cf0dc002c93735092cb9880b0dd2",
+      "packageVersion": 3,
       "durationSeconds": 264.346009,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-storm-inside-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-storm-inside-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 79120,
         "sha256": "a0262acbb5ea3988531b370da17bae8bdb110e5b6592e75aa62cae0cd3cf9389",
@@ -339,21 +352,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-storm-inside-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 7
+      "difficulty": 7,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:5DD9B667-BCC8-4E0E-B716-2EFF1AC976C3",
-      "revision": 3,
+      "revision": 4,
       "title": "Save Up for the Death",
       "artist": "Arizona Dream",
-      "sizeBytes": 11703367,
-      "sha256": "d304a1a83beeb03569659967cd23e6ef7f5f183dbe48c82f06ba2f6c478f6d38",
-      "packageVersion": 2,
+      "sizeBytes": 8777885,
+      "sha256": "b01882961b149b5d9c9a7b0f7829fad12c352d4b9a22fd1a26b3316aa5a4ad05",
+      "packageVersion": 3,
       "durationSeconds": 204.16,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-save-up-for-the-death-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-save-up-for-the-death-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 69637,
         "sha256": "d116511fc940d19735f46154dad8f9d83ad7fca24e05012c89478b0cd4717b42",
@@ -363,21 +377,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-save-up-for-the-death-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 8
+      "difficulty": 8,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:260311EB-6A62-439B-B59B-7CAFF9B09E21",
-      "revision": 3,
+      "revision": 4,
       "title": "Back to Life",
       "artist": "Arizona Dream",
-      "sizeBytes": 19374023,
-      "sha256": "8a4ba4d5d783edb0e1ae9b9d86a32f82e7cef40ba1d8b7949d528ee99a35473c",
-      "packageVersion": 2,
+      "sizeBytes": 14530873,
+      "sha256": "fc4bd34e410b3656cde8afc9c98796a246a7d586627f8a769e960aee502e5242",
+      "packageVersion": 3,
       "durationSeconds": 289.283991,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-back-to-life-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-back-to-life-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 80335,
         "sha256": "cd9af392525d37128a3d39b6835af33e1e3ae8220dd06f471efe38a71f955083",
@@ -387,21 +402,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-back-to-life-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 7
+      "difficulty": 7,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:D2DA1ECF-5965-4823-AFBA-B4E85790583F",
-      "revision": 3,
+      "revision": 4,
       "title": "Wicker Man",
       "artist": "Arizona Dream",
-      "sizeBytes": 20133667,
-      "sha256": "2daeccb45341867a9b78696279dfeaa1d7a338ec83ff87b2cd1b7578adf7102a",
-      "packageVersion": 2,
+      "sizeBytes": 15100606,
+      "sha256": "b06114f53549e62194d91805dad342419a742575d197796040967dc8e5ecc59c",
+      "packageVersion": 3,
       "durationSeconds": 271.405011,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-wicker-man-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-wicker-man-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 101849,
         "sha256": "c30466fe9ccf974a845d5f0bd57c653a2be3b563472ef35aa5ed15fb12aba3b1",
@@ -411,21 +427,22 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-wicker-man-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 7
+      "difficulty": 7,
+      "rightsRef": "DO-2026-01"
     },
     {
       "songId": "agent:D9EA5F97-F828-46F6-81CE-917B6BA98432",
-      "revision": 3,
+      "revision": 4,
       "title": "Потолок",
       "artist": "Arizona Dream",
-      "sizeBytes": 56959718,
-      "sha256": "2aca3b1403e5d29762a746d4174acf7e24467ec570b717001ae85405b273a8d8",
-      "packageVersion": 2,
+      "sizeBytes": 42720148,
+      "sha256": "e54583271f4c08196ee245794ed663e7231a5e53d86f43f150d25ed6d19b0812",
+      "packageVersion": 3,
       "durationSeconds": 282.016009,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-potolok-r3.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-potolok-r4.drum",
       "attribution": "Arizona Dream",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 3: партия барабанов подобрана на слух (MuScriptor + Beat This!), удары выровнены по сетке.",
+      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
         "sizeBytes": 172011,
         "sha256": "bc7a00edf57904994796b27e4f89ef642537c905c58210ef7a1beaecd7517404",
@@ -435,7 +452,8 @@
         "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-potolok-r3.jpg"
       },
       "videoHeight": 1080,
-      "difficulty": 3
+      "difficulty": 3,
+      "rightsRef": "DO-2026-01"
     }
   ],
   "playlists": []
