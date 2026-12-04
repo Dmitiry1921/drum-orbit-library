@@ -540,6 +540,11 @@ class ArtistTests(unittest.TestCase):
         song["links"].append({"brand": "vk", "url": "https://vk.com/x"})
         library.validate_artists(self.artists, self.manifest)
 
+    def test_captcha_hosts_are_reported_not_trusted(self):
+        with patch.object(library, "fetch", side_effect=AssertionError("must not be fetched")):
+            self.assertFalse(library.verify_link("https://music.mts.ru/album/1"))
+            self.assertFalse(library.verify_link("https://music.vk.com/link/x"))
+
     def test_apple_track_must_belong_to_the_album(self):
         answer = json.dumps({"results": [{"trackId": 2, "collectionId": 9}]}).encode()
         with patch.object(library, "fetch", return_value=answer):

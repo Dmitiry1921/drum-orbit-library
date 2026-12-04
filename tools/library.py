@@ -72,7 +72,10 @@ def https(url):
     return url
 
 
-ICON_BRANDS = {"spotify", "youtube", "applemusic", "yandexmusic", "vk"}
+# Brands the app names itself (docs «Artist links»); any other brand needs a title.
+ICON_BRANDS = {"spotify", "youtube", "applemusic", "yandexmusic", "vk", "bandlink", "kion"}
+# These answer scripts with a captcha or a sign-in redirect: an open check proves nothing.
+UNVERIFIABLE = {"music.mts.ru", "music.vk.com"}
 
 
 def validate_artists(catalog, manifest=None):
@@ -85,6 +88,7 @@ def validate_artists(catalog, manifest=None):
 
     def links(items, label):
         require(isinstance(items, list), f"{label}: links must be a list")
+        require(len({link.get("url") for link in items if isinstance(link, dict)}) == len(items), f"{label}: the same link twice")
         for link in items:
             require(isinstance(link, dict), f"{label}: link must be an object")
             identifier(link.get("brand"), f"{label}: brand")
@@ -106,8 +110,7 @@ def validate_artists(catalog, manifest=None):
             titles.add(song["title"].casefold())
             require(known is None or (name, song["title"].casefold()) in known, f"Not in the catalogue: {artist['name']} — {song['title']}")
             links(song.get("links"), f"{artist['name']} — {song['title']}")
-    require(len(urls) == len(set(urls)), "The same link is listed twice")
-    return urls
+    return list(dict.fromkeys(urls))  # one release page (an EP's BandLink) may serve several songs
 
 
 def fetch(url):
@@ -118,10 +121,15 @@ def fetch(url):
 
 
 def verify_link(url):
-    """The linked item exists. YouTube, Spotify and Apple Music answer 200 for missing items too, so ask their APIs."""
+    """The linked item exists. YouTube, Spotify and Apple Music answer 200 for missing items too, so ask their APIs.
+    Returns False for hosts that cannot be checked by a script."""
     parsed = urlsplit(url)
+    if parsed.hostname in UNVERIFIABLE:
+        return False
     query = dict(part.split("=", 1) for part in parsed.query.split("&") if "=" in part)
-    if parsed.hostname in ("www.youtube.com", "youtube.com", "youtu.be", "open.spotify.com"):
+    if parsed.hostname in ("www.youtube.com", "youtube.com") and parsed.path.startswith("/channel/"):
+        fetch(f"https://www.youtube.com/feeds/videos.xml?channel_id={quote(parsed.path.split('/')[2])}")  # 404 for a missing channel
+    elif parsed.hostname in ("www.youtube.com", "youtube.com", "youtu.be", "open.spotify.com"):
         api = "https://open.spotify.com/oembed" if parsed.hostname == "open.spotify.com" else "https://www.youtube.com/oembed"
         fetch(f"{api}?format=json&url={quote(url, safe='')}")  # 404 or 401 for a missing or private item
     elif parsed.hostname == "music.apple.com":
@@ -134,8 +142,11 @@ def verify_link(url):
             require(found.get("trackId") == int(item) and str(found.get("collectionId")) in parts, "No such track in this album")
         else:
             require(found.get(f"{kind}Id") == int(item), f"No such {kind}")
+    elif parsed.hostname == "band.link":
+        require(b"<title>BandLink</title>" not in fetch(url), "BandLink page does not exist")  # unknown codes answer 200 with a bare title
     else:
         fetch(url)
+    return True
 
 
 def utc_today():
@@ -515,14 +526,17 @@ def main():
             if manifest:
                 validate(manifest)
             urls = validate_artists(read_json(args.catalog, MAX_MANIFEST), manifest)
-            failed = []
+            failed, unchecked = [], []
             for url in urls if args.online else []:
                 try:
-                    verify_link(url)
+                    if not verify_link(url):
+                        unchecked.append(url)
                 except (ValueError, OSError) as error:
                     failed.append(f"{url}: {error}")
             require(not failed, "Links do not open:\n" + "\n".join(failed))
-            print(f"OK: {len(urls)} links; {'every link opened' if args.online else 'structure only'}")
+            for url in unchecked:
+                print(f"Not checked (captcha or sign-in): {url}", file=sys.stderr)
+            print(f"OK: {len(urls)} links; " + (f"{len(urls)-len(unchecked)} opened, {len(unchecked)} not checkable" if args.online else "structure only"))
         elif args.command == "cover-entry":
             cover = dict(inspect_cover(args.image), url=https(args.url))
             validate_cover(cover)

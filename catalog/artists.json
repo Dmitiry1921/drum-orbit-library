@@ -11,6 +11,19 @@
         {
           "brand": "applemusic",
           "url": "https://music.apple.com/artist/276091012"
+        },
+        {
+          "brand": "yandexmusic",
+          "url": "https://music.yandex.ru/artist/7869590"
+        },
+        {
+          "brand": "youtube",
+          "url": "https://www.youtube.com/channel/UCtP4-PTONsElagu78Mwe2qg"
+        },
+        {
+          "brand": "vk",
+          "title": "VK",
+          "url": "https://vk.com/arizonadreamrock"
         }
       ],
       "songs": [
@@ -79,6 +92,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1771697111?i=1771697113"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LifelongTrain"
             }
           ]
         },
@@ -96,6 +113,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1771697111?i=1771697396"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/SaveUpForTheDeath"
             }
           ]
         },
@@ -194,6 +215,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848435425"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
             }
           ]
         },
@@ -207,6 +232,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848435430"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
             }
           ]
         },
@@ -220,6 +249,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848435427"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
             }
           ]
         },
@@ -233,6 +266,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848435428"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
             }
           ]
         },
@@ -246,6 +283,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848436168"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
             }
           ]
         },
@@ -259,6 +300,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848436169"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
             }
           ]
         },
@@ -276,6 +321,10 @@
             {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/6766455899?i=6766455900"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/WickerMan"
             }
           ]
         },
