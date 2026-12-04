@@ -525,7 +525,7 @@ class ArtistTests(unittest.TestCase):
     def test_rejects_unsafe_or_unknown_entries(self):
         song = self.artists["artists"][0]["songs"][0]
         for change in (lambda: song["links"][0].update(url="http://open.spotify.com/track/x"),
-                       lambda: song["links"].append({"brand": "vk", "url": "https://vk.com/x"}),
+                       lambda: song["links"].append({"brand": "telegram", "url": "https://t.me/x"}),
                        lambda: song["links"].append(dict(song["links"][0])),
                        lambda: song.update(title="Not in the catalogue"),
                        lambda: self.artists.update(schemaVersion=2)):
@@ -536,7 +536,8 @@ class ArtistTests(unittest.TestCase):
                 library.validate_artists(self.artists, self.manifest)
             self.artists = backup
             song = self.artists["artists"][0]["songs"][0]
-        song["links"].append({"brand": "vk", "title": "VK Музыка", "url": "https://vk.com/x"})
+        song["links"].append({"brand": "telegram", "title": "Telegram", "url": "https://t.me/x"})
+        song["links"].append({"brand": "vk", "url": "https://vk.com/x"})
         library.validate_artists(self.artists, self.manifest)
 
     def test_apple_track_must_belong_to_the_album(self):

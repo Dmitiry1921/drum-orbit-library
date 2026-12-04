@@ -72,7 +72,7 @@ def https(url):
     return url
 
 
-ICON_BRANDS = {"spotify", "youtube", "applemusic"}
+ICON_BRANDS = {"spotify", "youtube", "applemusic", "yandexmusic", "vk"}
 
 
 def validate_artists(catalog, manifest=None):
