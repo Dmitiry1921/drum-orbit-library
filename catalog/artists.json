@@ -1,0 +1,351 @@
+{
+  "schemaVersion": 1,
+  "artists": [
+    {
+      "name": "Arizona Dream",
+      "links": [
+        {
+          "brand": "spotify",
+          "url": "https://open.spotify.com/artist/33GQKdYgqEtSefYkKyDT2s"
+        },
+        {
+          "brand": "applemusic",
+          "url": "https://music.apple.com/artist/276091012"
+        },
+        {
+          "brand": "yandexmusic",
+          "url": "https://music.yandex.ru/artist/7869590"
+        },
+        {
+          "brand": "youtube",
+          "url": "https://www.youtube.com/channel/UCtP4-PTONsElagu78Mwe2qg"
+        },
+        {
+          "brand": "vk",
+          "title": "VK",
+          "url": "https://vk.com/arizonadreamrock"
+        }
+      ],
+      "songs": [
+        {
+          "title": "Touch the Stars",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/5rJC2OzkDdOsUd4lI3Fkxa"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=HFYsdcBCuwk"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697391"
+            }
+          ]
+        },
+        {
+          "title": "No One Likes Me",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/4IIB9MhY6vt6BJ7nPRLVHB"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=RrA8LBjOFzc"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697118"
+            }
+          ]
+        },
+        {
+          "title": "Keep Silent",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/1grxlcDBZhyE60zdvPjIMC"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=FlbUAqUb7-M"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697116"
+            }
+          ]
+        },
+        {
+          "title": "Lifelong Train",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/5gXoWX83bzONIQJpciFHgn"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=4Yy10z_SLpU"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697113"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LifelongTrain"
+            }
+          ]
+        },
+        {
+          "title": "Save Up for the Death",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/23Pz8xgMc5YOS20tgaVQaZ"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=3YbO2ccGPx0"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697396"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/SaveUpForTheDeath"
+            }
+          ]
+        },
+        {
+          "title": "Intro Station",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/3l5BCkdrKxor19aJXmRjk4"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=r0xALRbexIY"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697112"
+            }
+          ]
+        },
+        {
+          "title": "I Was in Love with You and All You Got Was This Stupid Song Written About Love",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/7cLfjaS6wc6lPccWJ6gwPs"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=aR5MVNkIwQ8"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697115"
+            }
+          ]
+        },
+        {
+          "title": "Country of Dreams",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/7KG1GnQTB9ulxEr95TaMI9"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=b6ZHlOSts8c"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697117"
+            }
+          ]
+        },
+        {
+          "title": "Storm Inside",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/7duz3Dcd0yAM3yPBa26oiw"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=eFE88UYasQs"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697394"
+            }
+          ]
+        },
+        {
+          "title": "Back to Life",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/4iklVvudhvwBi1UGz8oGwl"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=ZawWp7mxgnk"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1771697111?i=1771697398"
+            }
+          ]
+        },
+        {
+          "title": "The Best Day",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/1p2HwL6ZfHka5lT4hqXwL2"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1848435424?i=1848435425"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
+            }
+          ]
+        },
+        {
+          "title": "Thousand Faced Hero",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/6mjEt0tHDWobuVYCFAZU1K"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1848435424?i=1848435430"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
+            }
+          ]
+        },
+        {
+          "title": "Soda Can",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/0EU4B3KGlTyfZLgJLVxoim"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1848435424?i=1848435427"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
+            }
+          ]
+        },
+        {
+          "title": "Axel",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/1UyDFVV83dya8SeuWC4dFK"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1848435424?i=1848435428"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
+            }
+          ]
+        },
+        {
+          "title": "LET ME IN",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/3kJcTSfhGvR9hCdEZ75IPe"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1848435424?i=1848436168"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
+            }
+          ]
+        },
+        {
+          "title": "Song from the Black Hole",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/56fPfuxSjTWajPX98EesTk"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/1848435424?i=1848436169"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/LullabiesToEscapeTo"
+            }
+          ]
+        },
+        {
+          "title": "Wicker Man",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/4yNdKqDzVQ0AtSHsyYNXDQ"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=dxSEKfwiX4U"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/6766455899?i=6766455900"
+            },
+            {
+              "brand": "bandlink",
+              "url": "https://band.link/WickerMan"
+            }
+          ]
+        },
+        {
+          "title": "Потолок",
+          "links": [
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/4He0x5b6FxSLhv2Bqoyo9l"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=iknQ1wxhEjM"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/album/6810720188?i=6810720519"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
