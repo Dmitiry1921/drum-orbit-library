@@ -513,5 +513,39 @@ class CoverTests(unittest.TestCase):
                 package.assert_not_called()
 
 
+class ArtistTests(unittest.TestCase):
+    def setUp(self):
+        self.manifest = library.read_json(HERE/"catalog/library.json", library.MAX_MANIFEST)
+        self.artists = library.read_json(HERE/"catalog/artists.json", library.MAX_MANIFEST)
+
+    def test_published_artists_match_catalogue(self):
+        urls = library.validate_artists(self.artists, self.manifest)
+        self.assertEqual(len(urls), len(set(urls)))
+
+    def test_rejects_unsafe_or_unknown_entries(self):
+        song = self.artists["artists"][0]["songs"][0]
+        for change in (lambda: song["links"][0].update(url="http://open.spotify.com/track/x"),
+                       lambda: song["links"].append({"brand": "vk", "url": "https://vk.com/x"}),
+                       lambda: song["links"].append(dict(song["links"][0])),
+                       lambda: song.update(title="Not in the catalogue"),
+                       lambda: self.artists.update(schemaVersion=2)):
+            backup = copy.deepcopy(self.artists)
+            song = self.artists["artists"][0]["songs"][0]
+            change()
+            with self.assertRaises(ValueError):
+                library.validate_artists(self.artists, self.manifest)
+            self.artists = backup
+            song = self.artists["artists"][0]["songs"][0]
+        song["links"].append({"brand": "vk", "title": "VK Музыка", "url": "https://vk.com/x"})
+        library.validate_artists(self.artists, self.manifest)
+
+    def test_apple_track_must_belong_to_the_album(self):
+        answer = json.dumps({"results": [{"trackId": 2, "collectionId": 9}]}).encode()
+        with patch.object(library, "fetch", return_value=answer):
+            library.verify_link("https://music.apple.com/album/9?i=2")
+            with self.assertRaises(ValueError):
+                library.verify_link("https://music.apple.com/album/8?i=2")
+
+
 if __name__ == "__main__":
     unittest.main()

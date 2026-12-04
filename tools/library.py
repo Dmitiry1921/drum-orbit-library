@@ -15,8 +15,8 @@ import sys
 import tempfile
 import time
 import zipfile
-from urllib.parse import urlsplit
-from urllib.request import HTTPRedirectHandler, build_opener
+from urllib.parse import quote, urlsplit
+from urllib.request import HTTPRedirectHandler, Request, build_opener
 
 MAX_PACKAGE = 350 * 1024 * 1024
 MAX_MANIFEST = 4 * 1024 * 1024
@@ -70,6 +70,72 @@ def https(url):
             and not any(c.isspace() or ord(c) < 32 for c in url), "Invalid HTTPS URL")
     _ = parsed.port
     return url
+
+
+ICON_BRANDS = {"spotify", "youtube", "applemusic"}
+
+
+def validate_artists(catalog, manifest=None):
+    """artists.json (DrumApp groove/native/docs/library-manifest-v1.md, «Artist links»); returns every URL."""
+    require(isinstance(catalog, dict) and catalog.get("schemaVersion") == 1, "artists.json needs schemaVersion 1")
+    artists = catalog.get("artists")
+    require(isinstance(artists, list) and artists, "artists must be a non-empty list")
+    known = {(song["artist"].casefold(), song["title"].casefold()) for song in manifest["songs"]} if manifest else None
+    names, urls = set(), []
+
+    def links(items, label):
+        require(isinstance(items, list), f"{label}: links must be a list")
+        for link in items:
+            require(isinstance(link, dict), f"{label}: link must be an object")
+            identifier(link.get("brand"), f"{label}: brand")
+            if link["brand"] not in ICON_BRANDS or "title" in link:
+                text(link.get("title"), f"{label}: title of brand {link['brand']}", 80)
+            urls.append(https(link.get("url")))
+
+    for artist in artists:
+        require(isinstance(artist, dict), "artist must be an object")
+        text(artist.get("name"), "artist name")
+        name = artist["name"].casefold()
+        require(name not in names, f"Duplicate artist: {artist['name']}")
+        names.add(name)
+        links(artist.get("links", []), artist["name"])
+        titles = set()
+        for song in artist.get("songs", []):
+            text(song.get("title"), f"{artist['name']}: song title")
+            require(song["title"].casefold() not in titles, f"Duplicate song: {song['title']}")
+            titles.add(song["title"].casefold())
+            require(known is None or (name, song["title"].casefold()) in known, f"Not in the catalogue: {artist['name']} — {song['title']}")
+            links(song.get("links"), f"{artist['name']} — {song['title']}")
+    require(len(urls) == len(set(urls)), "The same link is listed twice")
+    return urls
+
+
+def fetch(url):
+    request = Request(url, headers={"User-Agent": "Mozilla/5.0 (Macintosh) drum-orbit-library-check"})
+    with build_opener(HTTPSRedirects()).open(request, timeout=30) as response:
+        require(response.status == 200, f"HTTP {response.status}")
+        return response.read(1024*1024)
+
+
+def verify_link(url):
+    """The linked item exists. YouTube, Spotify and Apple Music answer 200 for missing items too, so ask their APIs."""
+    parsed = urlsplit(url)
+    query = dict(part.split("=", 1) for part in parsed.query.split("&") if "=" in part)
+    if parsed.hostname in ("www.youtube.com", "youtube.com", "youtu.be", "open.spotify.com"):
+        api = "https://open.spotify.com/oembed" if parsed.hostname == "open.spotify.com" else "https://www.youtube.com/oembed"
+        fetch(f"{api}?format=json&url={quote(url, safe='')}")  # 404 or 401 for a missing or private item
+    elif parsed.hostname == "music.apple.com":
+        parts = parsed.path.strip("/").split("/")
+        kind, item = ("track", query.get("i")) if "i" in query else (parts[-2] if len(parts) > 1 else "", parts[-1])
+        require(item and item.isdigit(), "Apple Music link without an item id")
+        results = json.loads(fetch(f"https://itunes.apple.com/lookup?id={item}"))["results"]
+        found = results[0] if results else {}
+        if kind == "track":
+            require(found.get("trackId") == int(item) and str(found.get("collectionId")) in parts, "No such track in this album")
+        else:
+            require(found.get(f"{kind}Id") == int(item), f"No such {kind}")
+    else:
+        fetch(url)
 
 
 def utc_today():
@@ -427,6 +493,10 @@ def main():
     check.add_argument("--require-covers", action="store_true", help="Require covers and duration for every authored song")
     check.add_argument("--require-rights-ref", action="store_true",
                        help="Official library rule: new or changed songs need rightsRef DO-YYYY-NN (with --previous)")
+    artists = commands.add_parser("artists", help="Check artists.json; --online opens every link")
+    artists.add_argument("catalog", type=Path)
+    artists.add_argument("--manifest", type=Path, help="Every song must be in this catalogue")
+    artists.add_argument("--online", action="store_true")
     args = parser.parse_args()
     try:
         if args.command == "entry":
@@ -440,6 +510,19 @@ def main():
             validate(dict(schemaVersion=1, libraryId="entry-check", name="Entry check", songs=[song]),
                      require_rights_ref=args.require_rights_ref)
             print(json.dumps(song, ensure_ascii=False, indent=2))
+        elif args.command == "artists":
+            manifest = read_json(args.manifest, MAX_MANIFEST) if args.manifest else None
+            if manifest:
+                validate(manifest)
+            urls = validate_artists(read_json(args.catalog, MAX_MANIFEST), manifest)
+            failed = []
+            for url in urls if args.online else []:
+                try:
+                    verify_link(url)
+                except (ValueError, OSError) as error:
+                    failed.append(f"{url}: {error}")
+            require(not failed, "Links do not open:\n" + "\n".join(failed))
+            print(f"OK: {len(urls)} links; {'every link opened' if args.online else 'structure only'}")
         elif args.command == "cover-entry":
             cover = dict(inspect_cover(args.image), url=https(args.url))
             validate_cover(cover)
