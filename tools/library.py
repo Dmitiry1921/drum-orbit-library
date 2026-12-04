@@ -78,7 +78,22 @@ ICON_BRANDS = {"spotify", "youtube", "applemusic", "yandexmusic", "vk", "bandlin
 UNVERIFIABLE = {"music.mts.ru", "music.vk.com"}
 
 
-def validate_artists(catalog, manifest=None):
+def validate_artist_image(image, label, folder=None):
+    """The band's picture next to artists.json; with the folder, the file itself must match the record."""
+    require(isinstance(image, dict), f"{label}: image must be an object")
+    path = image.get("path")
+    require(isinstance(path, str) and re.fullmatch(r"[A-Za-z0-9_-][A-Za-z0-9_./-]*", path) and ".." not in path.split("/"),
+            f"{label}: image path must stay inside the catalogue folder")
+    validate_cover(dict(image, url="https://catalogue.invalid/"+path))
+    https(image.get("source"))
+    require(isinstance(image.get("retrieved"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", image["retrieved"]),
+            f"{label}: image needs the retrieved date YYYY-MM-DD")
+    if folder is not None:
+        actual = inspect_cover(Path(folder)/path)
+        require(all(actual[key] == image[key] for key in actual), f"{label}: {path} does not match its record")
+
+
+def validate_artists(catalog, manifest=None, folder=None):
     """artists.json (DrumApp groove/native/docs/library-manifest-v1.md, «Artist links»); returns every URL."""
     require(isinstance(catalog, dict) and catalog.get("schemaVersion") == 1, "artists.json needs schemaVersion 1")
     artists = catalog.get("artists")
@@ -103,6 +118,8 @@ def validate_artists(catalog, manifest=None):
         require(name not in names, f"Duplicate artist: {artist['name']}")
         names.add(name)
         links(artist.get("links", []), artist["name"])
+        if "image" in artist:
+            validate_artist_image(artist["image"], artist["name"], folder)
         titles = set()
         for song in artist.get("songs", []):
             text(song.get("title"), f"{artist['name']}: song title")
@@ -525,7 +542,7 @@ def main():
             manifest = read_json(args.manifest, MAX_MANIFEST) if args.manifest else None
             if manifest:
                 validate(manifest)
-            urls = validate_artists(read_json(args.catalog, MAX_MANIFEST), manifest)
+            urls = validate_artists(read_json(args.catalog, MAX_MANIFEST), manifest, args.catalog.parent)
             failed, unchecked = [], []
             for url in urls if args.online else []:
                 try:
