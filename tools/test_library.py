@@ -519,8 +519,23 @@ class ArtistTests(unittest.TestCase):
         self.artists = library.read_json(HERE/"catalog/artists.json", library.MAX_MANIFEST)
 
     def test_published_artists_match_catalogue(self):
-        urls = library.validate_artists(self.artists, self.manifest)
+        urls = library.validate_artists(self.artists, self.manifest, HERE/"catalog")
         self.assertEqual(len(urls), len(set(urls)))
+
+    def test_artist_image_matches_its_file_and_stays_in_the_folder(self):
+        image = self.artists["artists"][0]["image"]
+        for change in (lambda: image.update(path="../library.json"),
+                       lambda: image.update(path="/etc/passwd"),
+                       lambda: image.update(sha256="0"*64),
+                       lambda: image.update(source="http://open.spotify.com/artist/x"),
+                       lambda: image.pop("retrieved")):
+            backup = copy.deepcopy(self.artists)
+            image = self.artists["artists"][0]["image"]
+            change()
+            with self.assertRaises((ValueError, OSError)):
+                library.validate_artists(self.artists, self.manifest, HERE/"catalog")
+            self.artists = backup
+            image = self.artists["artists"][0]["image"]
 
     def test_rejects_unsafe_or_unknown_entries(self):
         song = self.artists["artists"][0]["songs"][0]

@@ -3,6 +3,16 @@
   "artists": [
     {
       "name": "Arizona Dream",
+      "image": {
+        "path": "artists/arizona-dream.jpg",
+        "sizeBytes": 136989,
+        "sha256": "fc1adb1e0e0579a27c038ec7cefc8394148a78ebf772fb176e4ed0591910c18f",
+        "width": 640,
+        "height": 640,
+        "mimeType": "image/jpeg",
+        "source": "https://open.spotify.com/artist/33GQKdYgqEtSefYkKyDT2s",
+        "retrieved": "2026-12-04"
+      },
       "links": [
         {
           "brand": "spotify",

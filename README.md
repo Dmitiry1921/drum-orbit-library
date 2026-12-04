@@ -59,6 +59,11 @@ Apple Music и других площадках. Приложение показ�
 Формат описан в разделе «Artist links» той же спецификации `library-manifest-v1.md`.
 Публикуются только ссылки, согласованные с группой.
 
+Фото группы для круга в карточке лежит в `catalog/artists/<группа>.jpg`, в `artists.json` у группы поле `image`:
+путь, размер, SHA-256, `source` (страница, откуда взято) и `retrieved` (дата). Решение владельца 04.12.2026 —
+фото профиля исполнителя в Spotify (`og:image` страницы `open.spotify.com/artist/<id>`). Проверка `artists`
+сверяет файл с записью: размер, размеры, SHA-256, JPEG/PNG.
+
 ```sh
 python3 tools/library.py artists catalog/artists.json --manifest catalog/library.json --online
 ```
