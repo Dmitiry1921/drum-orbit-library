@@ -356,6 +356,497 @@
           ]
         }
       ]
+    },
+    {
+      "name": "Пятиэтажка",
+      "links": [
+        {
+          "brand": "yandexmusic",
+          "url": "https://music.yandex.ru/artist/22678832"
+        },
+        {
+          "brand": "applemusic",
+          "url": "https://music.apple.com/ru/artist/1759197213"
+        },
+        {
+          "brand": "zvuk",
+          "title": "Звук",
+          "url": "https://zvuk.com/artist/212957035"
+        },
+        {
+          "brand": "kion",
+          "url": "https://music.mts.ru/artist/22678832"
+        },
+        {
+          "brand": "vk",
+          "url": "https://vk.ru/artist/5498952200784750871"
+        },
+        {
+          "brand": "spotify",
+          "url": "https://open.spotify.com/artist/1nYAlk17Fxp7zOZrVKVyfQ"
+        },
+        {
+          "brand": "youtube",
+          "url": "https://www.youtube.com/channel/UCIiMAulMJsZpKGS1O02C4aA"
+        },
+        {
+          "brand": "vk",
+          "title": "VK",
+          "url": "https://vk.com/pyatietazhka_rock"
+        },
+        {
+          "brand": "telegram",
+          "title": "Telegram",
+          "url": "https://t.me/pyatietazhka_rock"
+        },
+        {
+          "brand": "tiktok",
+          "title": "TikTok",
+          "url": "https://www.tiktok.com/@pyatietazhka_rockk"
+        }
+      ],
+      "songs": [
+        {
+          "title": "Про пса",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/32493919/track/129173010"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1759202672?i=1759202674"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/34272004"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/32493919"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/VgfPq"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/51NHNxO0PBse7jrk8jZUTX"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=n_SQ3mAWkrA"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/propsa"
+            }
+          ]
+        },
+        {
+          "title": "Всё гори дотла",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/32864840/track/130071575"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1763259964?i=1763259965"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/35035288"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/32864840"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/L9JVL"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/1o5PLPond28GLP4mh3n9qY"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=xP1ZIlRE9sM"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/Vsegoridotla"
+            }
+          ]
+        },
+        {
+          "title": "Колесо",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/33839960/track/132491750"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1776834930?i=1776834931"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/35957369"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/33839960"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/3XyN7"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/5FuN1SIKXA6tWSqFDlq9uh"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=DQylYMq69wk"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/KolesoPiatietajka"
+            }
+          ]
+        },
+        {
+          "title": "17 лет",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/34706830/track/134638668"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1787556128?i=1787556129"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/36754535"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/34706830"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/Z704J"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/7z6xbBVBhFYSPmchPKFrNe"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=rc7976WVbhs"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/17let"
+            }
+          ]
+        },
+        {
+          "title": "Непохожие",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/35430811/track/136186779"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1796484300?i=1796484301"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/37553562"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/35430811"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/86f5t"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/10W4V654d00ewuBsk5Umuu"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=Bogg4nntVZA"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/Nepohojie_"
+            }
+          ]
+        },
+        {
+          "title": "Парные тату",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/36302704/track/138390668"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1808543641?i=1808543642"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/38353602"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/36302704"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/45AoH"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/6EUfcYIoGRIiWJcRZG7mrG"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=tdJG5tOkBz4"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/Parnietatu"
+            }
+          ]
+        },
+        {
+          "title": "Молодость внутри",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/39218975/track/144100266"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1846588399?i=1846588400"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/42772566"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/39218975"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/cgCIY"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/79TYZJKwMnm6IrjpCkpcaI"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=nZe-LeOdJik"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/Molodostvnutri1"
+            }
+          ]
+        },
+        {
+          "title": "Мотыльки",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/39426420/track/145606144"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1856639011?i=1856639012"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/46256098"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/39426420"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/hXeHY"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/3nbNzw8G7UMBbdwupTRzbB"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=wO2-RPNXA2w"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/motilki5etajka"
+            }
+          ]
+        },
+        {
+          "title": "Безотцовщина",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/40837650/track/148593760"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/1879881313?i=1879881315"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/49123422"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/40837650"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/y2ZEW"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/511qK5xB3wvOEYWf0u4Zey"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=Tf1Y1Rudiks"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/Bezotsovshina"
+            }
+          ]
+        },
+        {
+          "title": "Перелётные птицы",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/42859090/track/153164591"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/6785603234?i=6785603235"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/51399259"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/42859090"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/gO48z"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/6XaaX0ruDGbNd2kKSGKQnf"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=oTdz4NUrbp0"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/Pereletnieptici"
+            }
+          ]
+        },
+        {
+          "title": "Про Кино",
+          "pending": true,
+          "links": [
+            {
+              "brand": "yandexmusic",
+              "url": "https://music.yandex.ru/album/44689097/track/157630978"
+            },
+            {
+              "brand": "applemusic",
+              "url": "https://music.apple.com/ru/album/6827649357?i=6827649358"
+            },
+            {
+              "brand": "zvuk",
+              "title": "Звук",
+              "url": "https://zvuk.com/release/53645067"
+            },
+            {
+              "brand": "kion",
+              "url": "https://music.mts.ru/album/44689097"
+            },
+            {
+              "brand": "vk",
+              "url": "https://music.vk.com/link/vdr84"
+            },
+            {
+              "brand": "spotify",
+              "url": "https://open.spotify.com/track/6Yhfqey0NfmBumPuPg8Muv"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=YNGphDNd8x0"
+            },
+            {
+              "brand": "zvonko",
+              "title": "Все площадки",
+              "url": "https://zvonko.link/prokino"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
