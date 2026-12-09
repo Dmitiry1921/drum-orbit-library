@@ -125,7 +125,12 @@ def validate_artists(catalog, manifest=None, folder=None):
             text(song.get("title"), f"{artist['name']}: song title")
             require(song["title"].casefold() not in titles, f"Duplicate song: {song['title']}")
             titles.add(song["title"].casefold())
-            require(known is None or (name, song["title"].casefold()) in known, f"Not in the catalogue: {artist['name']} — {song['title']}")
+            # "pending": links agreed before the song's package is published (the app ignores the field).
+            pending = song.get("pending", False)
+            require(isinstance(pending, bool), f"{artist['name']} — {song['title']}: pending must be true or false")
+            require(known is None or ((name, song["title"].casefold()) in known) != pending,
+                    f"{'Already in' if pending else 'Not in'} the catalogue: {artist['name']} — {song['title']}"
+                    + (": remove pending" if pending else ""))
             links(song.get("links"), f"{artist['name']} — {song['title']}")
     return list(dict.fromkeys(urls))  # one release page (an EP's BandLink) may serve several songs
 
