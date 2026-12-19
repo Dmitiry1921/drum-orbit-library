@@ -555,6 +555,17 @@ class ArtistTests(unittest.TestCase):
         song["links"].append({"brand": "vk", "url": "https://vk.com/x"})
         library.validate_artists(self.artists, self.manifest)
 
+    def test_pending_songs_must_not_be_published_yet(self):
+        song = self.artists["artists"][0]["songs"][0]
+        song["pending"] = True
+        with self.assertRaisesRegex(ValueError, "remove pending"):
+            library.validate_artists(self.artists, self.manifest)
+        song.update(pending=False, title="Not published yet")
+        with self.assertRaises(ValueError):
+            library.validate_artists(self.artists, self.manifest)
+        song["pending"] = True
+        library.validate_artists(self.artists, self.manifest)
+
     def test_captcha_hosts_are_reported_not_trusted(self):
         with patch.object(library, "fetch", side_effect=AssertionError("must not be fetched")):
             self.assertFalse(library.verify_link("https://music.mts.ru/album/1"))
