@@ -3,7 +3,7 @@
   "libraryId": "app.drumorbit.public",
   "name": "Drum Orbit",
   "description": "Songs published with the artists' permission. Публичная библиотека Drum Orbit: песни, опубликованные с разрешения исполнителей.",
-  "catalogRevision": 5,
+  "catalogRevision": 6,
   "songs": [
     {
       "songId": "agent:FB9B0F4A-3322-496A-943D-BF4B75C94A1F",
@@ -15,7 +15,7 @@
       "packageVersion": 3,
       "durationSeconds": 248.835011,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-axel-r9.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -40,7 +40,7 @@
       "packageVersion": 3,
       "durationSeconds": 217.510998,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-let-me-in-r9.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -65,7 +65,7 @@
       "packageVersion": 3,
       "durationSeconds": 103.723537,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-soda-can-r6.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 6: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -90,7 +90,7 @@
       "packageVersion": 3,
       "durationSeconds": 271.498005,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-song-from-the-black-hole-r9.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -115,7 +115,7 @@
       "packageVersion": 3,
       "durationSeconds": 163.282721,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-the-best-day-r6.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 6: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -140,7 +140,7 @@
       "packageVersion": 3,
       "durationSeconds": 225.010998,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-thousand-faced-hero-r9.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 9: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -165,7 +165,7 @@
       "packageVersion": 3,
       "durationSeconds": 140.398005,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-intro-station-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -190,7 +190,7 @@
       "packageVersion": 3,
       "durationSeconds": 218.221134,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-lifelong-train-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -215,7 +215,7 @@
       "packageVersion": 3,
       "durationSeconds": 228.007007,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-i-was-in-love-with-you-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -240,7 +240,7 @@
       "packageVersion": 3,
       "durationSeconds": 188.183991,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-keep-silent-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -265,7 +265,7 @@
       "packageVersion": 3,
       "durationSeconds": 204.043991,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-country-of-dreams-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -290,7 +290,7 @@
       "packageVersion": 3,
       "durationSeconds": 182.402993,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-no-one-likes-me-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -315,7 +315,7 @@
       "packageVersion": 3,
       "durationSeconds": 176.157007,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-touch-the-stars-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -340,7 +340,7 @@
       "packageVersion": 3,
       "durationSeconds": 264.346009,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-storm-inside-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -365,7 +365,7 @@
       "packageVersion": 3,
       "durationSeconds": 204.16,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-save-up-for-the-death-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -390,7 +390,7 @@
       "packageVersion": 3,
       "durationSeconds": 289.283991,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-back-to-life-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -415,7 +415,7 @@
       "packageVersion": 3,
       "durationSeconds": 271.405011,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-wicker-man-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
@@ -440,7 +440,7 @@
       "packageVersion": 3,
       "durationSeconds": 282.016009,
       "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-potolok-r4.drum",
-      "attribution": "Arizona Dream",
+      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
       "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
       "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
       "cover": {
