@@ -3,7 +3,7 @@
   "libraryId": "app.drumorbit.public",
   "name": "Drum Orbit",
   "description": "Songs published with the artists' permission. Публичная библиотека Drum Orbit: песни, опубликованные с разрешения исполнителей.",
-  "catalogRevision": 6,
+  "catalogRevision": 7,
   "songs": [
     {
       "songId": "agent:FB9B0F4A-3322-496A-943D-BF4B75C94A1F",
@@ -278,31 +278,6 @@
       },
       "videoHeight": 1080,
       "difficulty": 5,
-      "rightsRef": "DO-2026-01"
-    },
-    {
-      "songId": "agent:75F40D8E-3D03-4589-B8B4-4D006868A13A",
-      "revision": 4,
-      "title": "No One Likes Me",
-      "artist": "Arizona Dream",
-      "sizeBytes": 9355280,
-      "sha256": "b34316f9cfa0573587cd18869d6a3921824db40e8bf1251a06caae0371cfc103",
-      "packageVersion": 3,
-      "durationSeconds": 182.402993,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-v3-20261201/arizona-dream-no-one-likes-me-r4.drum",
-      "attribution": "Arizona Dream; музыка и слова: Артур Галоян; лейбл «Проба*»",
-      "license": "Опубликовано с разрешения группы Arizona Dream. Published with the permission of Arizona Dream.",
-      "changes": "Редакция 4: тот же пакет в формате .drum v3 (ZIP, на четверть меньше); партия и видео без изменений.",
-      "cover": {
-        "sizeBytes": 75203,
-        "sha256": "53b9b50d71706afc9cf08e5680ce1a70dbde32862e8d4b6c87731f51fc095d99",
-        "mimeType": "image/jpeg",
-        "width": 480,
-        "height": 480,
-        "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/arizona-dream-20261130/arizona-dream-no-one-likes-me-r3.jpg"
-      },
-      "videoHeight": 1080,
-      "difficulty": 3,
       "rightsRef": "DO-2026-01"
     },
     {
