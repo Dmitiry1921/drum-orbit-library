@@ -3,7 +3,7 @@
   "libraryId": "app.drumorbit.public",
   "name": "Drum Orbit",
   "description": "Songs published with the artists' permission. Публичная библиотека Drum Orbit: песни, опубликованные с разрешения исполнителей.",
-  "catalogRevision": 9,
+  "catalogRevision": 10,
   "songs": [
     {
       "songId": "agent:FB9B0F4A-3322-496A-943D-BF4B75C94A1F",
@@ -449,17 +449,17 @@
     },
     {
       "songId": "agent:03E410BF-9B12-468F-B360-FF6A88E7ACC5",
-      "revision": 2,
+      "revision": 3,
       "title": "Про пса",
       "artist": "Пятиэтажка",
-      "sizeBytes": 2934716,
-      "sha256": "0a6bfe92df59c4144ca8fbdfa956e3a6d5580484f16b4f01c2ce14685a003dfa",
+      "sizeBytes": 2933852,
+      "sha256": "5287da08e5eb02f43ec4e98203649c177040fffd7f1cbb3a1f4aad9571c2d858",
       "packageVersion": 3,
       "durationSeconds": 179.865011,
-      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/pyatietazhka-20261219/pyatietazhka-pro-psa-r2.drum",
+      "url": "https://github.com/Dmitiry1921/drum-orbit-library/releases/download/pyatietazhka-pro-psa-20261228/pyatietazhka-pro-psa-r3.drum",
       "attribution": "Пятиэтажка",
       "license": "Опубликовано с разрешения группы Пятиэтажка. Published with the permission of Пятиэтажка.",
-      "changes": "Первая опубликованная редакция: партия барабанов — MIDI группы, выровненная по записи.",
+      "changes": "Исправлена партия хай-хэта. Теперь 145 ударов играются рукой по приоткрытому хай-хэту вместо нажатия педали.",
       "rightsRef": "DO-2026-02",
       "cover": {
         "sizeBytes": 25882,
