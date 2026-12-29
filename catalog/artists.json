@@ -206,6 +206,10 @@
               "url": "https://open.spotify.com/track/1p2HwL6ZfHka5lT4hqXwL2"
             },
             {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=_gXyaWQdPjE"
+            },
+            {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848435425"
             },
@@ -221,6 +225,10 @@
             {
               "brand": "spotify",
               "url": "https://open.spotify.com/track/6mjEt0tHDWobuVYCFAZU1K"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=iOctreQh07I"
             },
             {
               "brand": "applemusic",
@@ -240,6 +248,10 @@
               "url": "https://open.spotify.com/track/0EU4B3KGlTyfZLgJLVxoim"
             },
             {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=MQidrs2ZmWU"
+            },
+            {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848435427"
             },
@@ -255,6 +267,10 @@
             {
               "brand": "spotify",
               "url": "https://open.spotify.com/track/1UyDFVV83dya8SeuWC4dFK"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=Su0y6ABTYKs"
             },
             {
               "brand": "applemusic",
@@ -274,6 +290,10 @@
               "url": "https://open.spotify.com/track/3kJcTSfhGvR9hCdEZ75IPe"
             },
             {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=wSqR1AK_uyU"
+            },
+            {
               "brand": "applemusic",
               "url": "https://music.apple.com/album/1848435424?i=1848436168"
             },
@@ -289,6 +309,10 @@
             {
               "brand": "spotify",
               "url": "https://open.spotify.com/track/56fPfuxSjTWajPX98EesTk"
+            },
+            {
+              "brand": "youtube",
+              "url": "https://www.youtube.com/watch?v=2kYId3U9ASQ"
             },
             {
               "brand": "applemusic",
@@ -342,6 +366,16 @@
     },
     {
       "name": "Пятиэтажка",
+      "image": {
+        "path": "artists/pyatietazhka.jpg",
+        "sizeBytes": 77430,
+        "sha256": "06944976f2706dffbbb02f1c324a9159425935d926af947c8e138180b43396c8",
+        "width": 640,
+        "height": 640,
+        "mimeType": "image/jpeg",
+        "source": "https://open.spotify.com/artist/1nYAlk17Fxp7zOZrVKVyfQ",
+        "retrieved": "2026-12-29"
+      },
       "links": [
         {
           "brand": "yandexmusic",
